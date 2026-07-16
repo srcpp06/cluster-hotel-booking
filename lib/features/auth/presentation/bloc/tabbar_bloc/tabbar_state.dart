@@ -1,4 +1,4 @@
-import 'package:cluster_hotel_booking_app/features/auth/presentation/screens/tabbar_enum.dart';
+import 'package:cluster_hotel_booking_app/cores/enums/tabbar_enum.dart';
 import 'package:equatable/equatable.dart';
 
 // ignore: must_be_immutable

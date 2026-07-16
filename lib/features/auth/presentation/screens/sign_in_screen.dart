@@ -10,7 +10,7 @@ import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/obsure
 import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/tabbar_bloc/bloc.dart';
 import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/tabbar_bloc/tabbar_event.dart';
 import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/tabbar_bloc/tabbar_state.dart';
-import 'package:cluster_hotel_booking_app/features/auth/presentation/screens/tabbar_enum.dart';
+import 'package:cluster_hotel_booking_app/cores/enums/tabbar_enum.dart';
 import 'package:cluster_hotel_booking_app/features/auth/presentation/widgets/custom_country_selector_navigator.dart';
 import 'package:cluster_hotel_booking_app/features/auth/presentation/widgets/input_widget.dart';
 import 'package:cluster_hotel_booking_app/features/auth/presentation/widgets/social_login_button.dart';

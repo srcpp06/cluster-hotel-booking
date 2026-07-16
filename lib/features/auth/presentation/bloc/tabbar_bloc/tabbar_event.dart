@@ -1,4 +1,4 @@
-import 'package:cluster_hotel_booking_app/features/auth/presentation/screens/tabbar_enum.dart';
+import 'package:cluster_hotel_booking_app/cores/enums/tabbar_enum.dart';
 
 abstract class TabbarEvent {}
 
