@@ -6,12 +6,8 @@ import 'app_colors.dart';
 abstract final class AppShadows {
   static const _ink = Color(0xFF1C202B);
 
-  static final xSmall = [
-    BoxShadow(color: _ink.withValues(alpha: .06), offset: const Offset(0, 1), blurRadius: 2),
-  ];
-  static final small = [
-    BoxShadow(color: _ink.withValues(alpha: .05), offset: const Offset(0, 1), blurRadius: 3),
-  ];
+  static final xSmall = [BoxShadow(color: _ink.withValues(alpha: .06), offset: const Offset(0, 1), blurRadius: 2)];
+  static final small = [BoxShadow(color: _ink.withValues(alpha: .05), offset: const Offset(0, 1), blurRadius: 3)];
   static final medium = [
     BoxShadow(color: _ink.withValues(alpha: .06), offset: const Offset(0, 6), blurRadius: 10, spreadRadius: -2),
   ];
@@ -23,7 +19,5 @@ abstract final class AppShadows {
   ];
 
   /// "Highlight/Input/Error" — red glow around an invalid input.
-  static const inputError = [
-    BoxShadow(color: AppColors.error50, blurRadius: 5),
-  ];
+  static const inputError = [BoxShadow(color: AppColors.error50, blurRadius: 5)];
 }

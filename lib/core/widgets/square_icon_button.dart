@@ -3,6 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_shadows.dart';
+import 'app_icon.dart';
 
 /// 40×40 white rounded button with a hairline border (close / back / like).
 class SquareIconButton extends StatelessWidget {
@@ -16,7 +17,7 @@ class SquareIconButton extends StatelessWidget {
     this.badge = false,
   });
 
-  final IconData icon;
+  final String icon;
   final VoidCallback? onPressed;
   final double size;
   final double iconSize;
@@ -45,7 +46,7 @@ class SquareIconButton extends StatelessWidget {
             child: InkWell(
               borderRadius: radius,
               onTap: onPressed,
-              child: Icon(icon, size: iconSize.r, color: iconColor),
+              child: AppIcon(icon, size: iconSize, color: iconColor),
             ),
           ),
         ),

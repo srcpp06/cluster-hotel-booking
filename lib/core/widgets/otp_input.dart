@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
+import '../constants/app_icons.dart';
+import 'app_icon.dart';
 
 /// Group of 6 OTP digit indicators (filled dot / typed digit / empty ring).
 class OtpDigits extends StatelessWidget {
@@ -21,15 +22,10 @@ class OtpDigits extends StatelessWidget {
     return Container(
       height: 56.w,
       padding: EdgeInsets.symmetric(horizontal: 32.w),
-      decoration: BoxDecoration(
-        color: AppColors.greyscale5,
-        borderRadius: BorderRadius.circular(16.r),
-      ),
+      decoration: BoxDecoration(color: AppColors.greyscale5, borderRadius: BorderRadius.circular(16.r)),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          for (var i = 0; i < length; i++) _digit(i),
-        ],
+        children: [for (var i = 0; i < length; i++) _digit(i)],
       ),
     );
   }
@@ -39,7 +35,13 @@ class OtpDigits extends StatelessWidget {
     if (typing) {
       return SizedBox(
         width: 12.r,
-        child: Text(code[i], textAlign: TextAlign.center, style: AppTextStyles.title2, overflow: TextOverflow.visible, softWrap: false),
+        child: Text(
+          code[i],
+          textAlign: TextAlign.center,
+          style: AppTextStyles.title2,
+          overflow: TextOverflow.visible,
+          softWrap: false,
+        ),
       );
     }
     final filled = i < code.length;
@@ -95,10 +97,7 @@ class _NumberKeypadState extends State<NumberKeypad> {
               if (r > 0) SizedBox(height: 12.w),
               Row(
                 children: [
-                  for (var c = 0; c < 3; c++) ...[
-                    if (c > 0) SizedBox(width: 12.w),
-                    Expanded(child: _key(rows[r][c])),
-                  ],
+                  for (var c = 0; c < 3; c++) ...[if (c > 0) SizedBox(width: 12.w), Expanded(child: _key(rows[r][c]))],
                 ],
               ),
             ],
@@ -130,7 +129,7 @@ class _NumberKeypadState extends State<NumberKeypad> {
           borderRadius: BorderRadius.circular(100.r),
         ),
         child: isBack
-            ? Icon(Symbols.backspace_rounded, size: 24.r, color: AppColors.greyscale100)
+            ? AppIcon(AppIcons.backspace, size: 24, color: AppColors.greyscale100)
             : Text(k, style: AppTextStyles.headline4),
       ),
     );

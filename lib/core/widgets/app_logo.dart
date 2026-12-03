@@ -11,9 +11,7 @@ class AppLogo extends StatelessWidget {
   const AppLogo({super.key, this.iconSize = 32, this.vertical = false});
 
   /// Splash variant: 60px icon stacked above the name.
-  const AppLogo.splash({super.key})
-      : iconSize = 60,
-        vertical = true;
+  const AppLogo.splash({super.key}) : iconSize = 60, vertical = true;
 
   final double iconSize;
   final bool vertical;
@@ -23,13 +21,25 @@ class AppLogo extends StatelessWidget {
     final icon = SvgPicture.asset(AppAssets.logo, width: iconSize.r, height: iconSize.r);
     final name = Text(
       'Cluster',
-      style: AppTextStyles.headline4.copyWith(
-        color: vertical ? AppColors.greyscale150 : AppColors.greyscale100,
-      ),
+      style: AppTextStyles.headline4.copyWith(color: vertical ? AppColors.greyscale150 : AppColors.greyscale100),
     );
     if (vertical) {
-      return Column(mainAxisSize: MainAxisSize.min, children: [icon, SizedBox(height: 6.w), name]);
+      return Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          icon,
+          SizedBox(height: 6.w),
+          name,
+        ],
+      );
     }
-    return Row(mainAxisSize: MainAxisSize.min, children: [icon, SizedBox(width: 6.w), name]);
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        icon,
+        SizedBox(width: 6.w),
+        name,
+      ],
+    );
   }
 }

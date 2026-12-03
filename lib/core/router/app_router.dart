@@ -31,8 +31,14 @@ final appRouter = GoRouter(
       path: Routes.signUp,
       builder: (_, _) => BlocProvider(create: (_) => sl<SignUpCubit>(), child: const SignUpPage()),
     ),
-    GoRoute(path: Routes.terms, builder: (_, _) => const LegalPage(document: LegalDocument.terms)),
-    GoRoute(path: Routes.privacy, builder: (_, _) => const LegalPage(document: LegalDocument.privacy)),
+    GoRoute(
+      path: Routes.terms,
+      builder: (_, _) => const LegalPage(document: LegalDocument.terms),
+    ),
+    GoRoute(
+      path: Routes.privacy,
+      builder: (_, _) => const LegalPage(document: LegalDocument.privacy),
+    ),
     GoRoute(path: Routes.home, builder: (_, _) => const _HomePlaceholder()),
   ],
 );

@@ -6,12 +6,7 @@ import '../theme/app_text_styles.dart';
 
 /// Pill "Tab group" (e.g. Email | Phone).
 class SegmentedTabs extends StatelessWidget {
-  const SegmentedTabs({
-    super.key,
-    required this.tabs,
-    required this.selectedIndex,
-    required this.onChanged,
-  });
+  const SegmentedTabs({super.key, required this.tabs, required this.selectedIndex, required this.onChanged});
 
   final List<String> tabs;
   final int selectedIndex;
@@ -21,10 +16,7 @@ class SegmentedTabs extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       padding: EdgeInsets.all(6.r),
-      decoration: BoxDecoration(
-        color: AppColors.greyscale15,
-        borderRadius: BorderRadius.circular(100.r),
-      ),
+      decoration: BoxDecoration(color: AppColors.greyscale15, borderRadius: BorderRadius.circular(100.r)),
       child: Row(
         children: [
           for (var i = 0; i < tabs.length; i++) ...[

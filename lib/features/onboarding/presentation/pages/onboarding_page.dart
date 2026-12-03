@@ -58,19 +58,10 @@ class _OnboardingPageState extends State<OnboardingPage> {
                 top: false,
                 child: Row(
                   children: [
-                    AppButton.secondary(
-                      label: 'Skip',
-                      size: AppButtonSize.large,
-                      expand: false,
-                      onPressed: _finish,
-                    ),
+                    AppButton.secondary(label: 'Skip', size: AppButtonSize.large, expand: false, onPressed: _finish),
                     SizedBox(width: 12.w),
                     Expanded(
-                      child: AppButton(
-                        label: 'Log in or Sign up',
-                        size: AppButtonSize.large,
-                        onPressed: _finish,
-                      ),
+                      child: AppButton(label: 'Log in or Sign up', size: AppButtonSize.large, onPressed: _finish),
                     ),
                   ],
                 ),
@@ -81,7 +72,6 @@ class _OnboardingPageState extends State<OnboardingPage> {
       ),
     );
   }
-
 }
 
 class _SlideView extends StatelessWidget {
@@ -102,11 +92,7 @@ class _SlideView extends StatelessWidget {
           child: Stack(
             fit: StackFit.expand,
             children: [
-              Image.asset(
-                slide.image,
-                fit: BoxFit.cover,
-                alignment: Alignment(slide.imageAlignment ?? 0, 0),
-              ),
+              Image.asset(slide.image, fit: BoxFit.cover, alignment: Alignment(slide.imageAlignment ?? 0, 0)),
               const ColoredBox(color: Color(0x33000000)),
             ],
           ),

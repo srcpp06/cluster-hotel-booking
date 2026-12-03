@@ -1,19 +1,17 @@
 import 'package:country_flags/country_flags.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../utils/countries.dart';
 import 'app_bottom_sheet.dart';
 import 'app_text_field.dart';
+import '../constants/app_icons.dart';
+import 'app_icon.dart';
 
 Future<Country?> showCountryCodeSheet(BuildContext context, {required Country selected}) {
-  return showAppBottomSheet<Country>(
-    context,
-    builder: (_) => _CountryCodeSheet(selected: selected),
-  );
+  return showAppBottomSheet<Country>(context, builder: (_) => _CountryCodeSheet(selected: selected));
 }
 
 /// Circular country flag.
@@ -74,10 +72,7 @@ class _CountryCodeSheetState extends State<_CountryCodeSheet> {
               padding: EdgeInsets.zero,
               itemCount: others.length,
               separatorBuilder: (_, _) => SizedBox(height: 8.w),
-              itemBuilder: (_, i) => _CountryTile(
-                country: others[i],
-                onTap: () => Navigator.pop(context, others[i]),
-              ),
+              itemBuilder: (_, i) => _CountryTile(country: others[i], onTap: () => Navigator.pop(context, others[i])),
             ),
           ),
         ],
@@ -110,8 +105,10 @@ class _CountryTile extends StatelessWidget {
               SizedBox(width: 12.w),
               Text(country.dialCode, style: AppTextStyles.title2),
               SizedBox(width: 8.w),
-              Expanded(child: Text(country.name, style: AppTextStyles.paragraph1, overflow: TextOverflow.ellipsis)),
-              if (selected) Icon(Symbols.check_rounded, size: 24.r, color: AppColors.greyscale100),
+              Expanded(
+                child: Text(country.name, style: AppTextStyles.paragraph1, overflow: TextOverflow.ellipsis),
+              ),
+              if (selected) AppIcon(AppIcons.check, size: 24, color: AppColors.greyscale100),
             ],
           ),
         ),

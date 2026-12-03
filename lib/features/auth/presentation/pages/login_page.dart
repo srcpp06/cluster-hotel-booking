@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -16,6 +15,8 @@ import '../../../../core/widgets/segmented_tabs.dart';
 import '../../../../core/widgets/social_login_row.dart';
 import '../../domain/entities/credential.dart';
 import '../cubit/login_cubit.dart';
+import '../../../../core/constants/app_icons.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -128,20 +129,22 @@ class _LoginPageState extends State<LoginPage> {
 void _socialUnavailable(BuildContext context) {
   ScaffoldMessenger.of(context)
     ..hideCurrentSnackBar()
-    ..showSnackBar(SnackBar(
-      behavior: SnackBarBehavior.floating,
-      backgroundColor: AppColors.greyscale100,
-      content: Row(
-        children: [
-          const Icon(Symbols.info_rounded, color: AppColors.greyscale0),
-          SizedBox(width: 8.w),
-          Expanded(
-            child: Text(
-              'Social sign-in is not configured yet',
-              style: AppTextStyles.paragraph1.copyWith(color: AppColors.greyscale0),
+    ..showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: AppColors.greyscale100,
+        content: Row(
+          children: [
+            const AppIcon(AppIcons.info, color: AppColors.greyscale0),
+            SizedBox(width: 8.w),
+            Expanded(
+              child: Text(
+                'Social sign-in is not configured yet',
+                style: AppTextStyles.paragraph1.copyWith(color: AppColors.greyscale0),
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
-    ));
+    );
 }

@@ -3,10 +3,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../constants/app_assets.dart';
 import '../theme/app_colors.dart';
+import 'app_icon.dart';
 import '../theme/app_shadows.dart';
 import '../theme/app_text_styles.dart';
+import '../constants/app_icons.dart';
 
 /// The "Text Input" component: label row + 48px input + optional error row.
 class AppTextField extends StatefulWidget {
@@ -79,8 +80,8 @@ class _AppTextFieldState extends State<AppTextField> {
     final borderColor = hasError
         ? AppColors.error90
         : focused
-            ? AppColors.primary75
-            : AppColors.greyscale30;
+        ? AppColors.primary75
+        : AppColors.greyscale30;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -109,8 +110,8 @@ class _AppTextFieldState extends State<AppTextField> {
               boxShadow: hasError
                   ? AppShadows.inputError
                   : focused
-                      ? const [BoxShadow(color: AppColors.primary30, blurRadius: 5)]
-                      : null,
+                  ? const [BoxShadow(color: AppColors.primary30, blurRadius: 5)]
+                  : null,
             ),
             child: Row(
               children: [
@@ -144,7 +145,7 @@ class _AppTextFieldState extends State<AppTextField> {
                   GestureDetector(
                     onTap: () => setState(() => _obscure = !_obscure),
                     child: SvgPicture.asset(
-                      _obscure ? AppAssets.eyeOff : AppAssets.eye,
+                      _obscure ? AppIcons.hide : AppIcons.show,
                       width: 24.r,
                       height: 24.r,
                       colorFilter: const ColorFilter.mode(AppColors.greyscale75, BlendMode.srcIn),
@@ -155,10 +156,7 @@ class _AppTextFieldState extends State<AppTextField> {
             ),
           ),
         ),
-        if (hasError) ...[
-          SizedBox(height: 6.w),
-          FieldError(message: widget.errorText!),
-        ],
+        if (hasError) ...[SizedBox(height: 6.w), FieldError(message: widget.errorText!)],
       ],
     );
   }
@@ -174,22 +172,10 @@ class FieldError extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        SizedBox.square(
-          dimension: 20.r,
-          child: Padding(
-            padding: EdgeInsets.all(1.67.r),
-            child: SvgPicture.asset(
-              AppAssets.warning,
-              colorFilter: const ColorFilter.mode(AppColors.error90, BlendMode.srcIn),
-            ),
-          ),
-        ),
+        const AppIcon(AppIcons.warning, size: 20, color: AppColors.error90),
         SizedBox(width: 6.w),
         Expanded(
-          child: Text(
-            message,
-            style: AppTextStyles.paragraph2.copyWith(color: AppColors.error90),
-          ),
+          child: Text(message, style: AppTextStyles.paragraph2.copyWith(color: AppColors.error90)),
         ),
       ],
     );

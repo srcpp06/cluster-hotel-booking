@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -14,6 +13,8 @@ import '../../../../core/widgets/auth_header.dart';
 import '../../../../core/widgets/info_alert.dart';
 import '../cubit/forgot_password_cubit.dart';
 import '../cubit/login_cubit.dart' show FormStatus;
+import '../../../../core/constants/app_icons.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 class ForgotPasswordPage extends StatelessWidget {
   const ForgotPasswordPage({super.key});
@@ -40,9 +41,8 @@ class ForgotPasswordPage extends StatelessWidget {
           child: SingleChildScrollView(
             padding: EdgeInsets.all(24.r),
             child: BlocBuilder<ForgotPasswordCubit, ForgotPasswordState>(
-              builder: (context, state) => state.step == ForgotStep.email
-                  ? _EmailStep(state: state)
-                  : _NewPasswordStep(state: state),
+              builder: (context, state) =>
+                  state.step == ForgotStep.email ? _EmailStep(state: state) : _NewPasswordStep(state: state),
             ),
           ),
         ),
@@ -68,7 +68,7 @@ class _EmailStep extends StatelessWidget {
           label: 'Email',
           hintText: 'Input your registered email',
           keyboardType: TextInputType.emailAddress,
-          prefix: Icon(Symbols.alternate_email_rounded, size: 24.r, color: AppColors.greyscale75),
+          prefix: AppIcon(AppIcons.at, size: 24, color: AppColors.greyscale75),
           errorText: state.emailError,
           onChanged: cubit.emailChanged,
           onSubmitted: (_) => cubit.sendLink(),
@@ -90,7 +90,7 @@ class _EmailStep extends StatelessWidget {
             // In a real app the link opens from the mailbox via a deep link.
             onTap: cubit.openResetLink,
             child: InfoAlert(
-              icon: Symbols.mail_rounded,
+              icon: AppIcons.email,
               title: 'Check your email',
               message: 'for get access to create new password',
               onClose: cubit.dismissAlert,
@@ -121,7 +121,7 @@ class _NewPasswordStep extends StatelessWidget {
           child: Row(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Icon(Symbols.alternate_email_rounded, size: 24.r, color: AppColors.greyscale100),
+              AppIcon(AppIcons.at, size: 24, color: AppColors.greyscale100),
               SizedBox(width: 16.w),
               Expanded(
                 child: Column(

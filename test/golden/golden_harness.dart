@@ -36,11 +36,7 @@ Future<void> pumpScreen(WidgetTester tester, Widget child, {double height = 812}
   await tester.pumpWidget(
     ScreenUtilInit(
       designSize: const Size(375, 812),
-      builder: (_, _) => MaterialApp(
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        home: child,
-      ),
+      builder: (_, _) => MaterialApp(debugShowCheckedModeBanner: false, theme: AppTheme.light, home: child),
     ),
   );
   await tester.pumpAndSettle();

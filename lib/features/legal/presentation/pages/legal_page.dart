@@ -25,16 +25,16 @@ class LegalPage extends StatelessWidget {
   Widget build(BuildContext context) {
     final body = AppTextStyles.paragraph1;
     Widget bullet(String t) => Padding(
-          padding: EdgeInsets.only(left: 8.w),
-          child: Row(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text('•', style: body),
-              SizedBox(width: 8.w),
-              Expanded(child: Text(t, style: body)),
-            ],
-          ),
-        );
+      padding: EdgeInsets.only(left: 8.w),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('•', style: body),
+          SizedBox(width: 8.w),
+          Expanded(child: Text(t, style: body)),
+        ],
+      ),
+    );
 
     return Scaffold(
       body: SafeArea(

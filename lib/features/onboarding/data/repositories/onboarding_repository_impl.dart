@@ -12,26 +12,25 @@ class OnboardingRepositoryImpl implements OnboardingRepository {
 
   @override
   List<OnboardingSlide> slides() => const [
-        OnboardingSlide(
-          image: AppAssets.onboarding1,
-          title: 'Quality time with Family in comfort stay and safe',
-          description:
-              'Create unforgettable memories with your loved ones in a place that offers both comfort and safety.',
-        ),
-        OnboardingSlide(
-          image: AppAssets.onboarding2,
-          title: 'Your Perfect Stay for Every Business Journey',
-          description:
-              'Enjoy a seamless blend of comfort, convenience, and productivity designed to support your business trip.',
-          imageAlignment: .747,
-        ),
-        OnboardingSlide(
-          image: AppAssets.onboarding3,
-          title: 'Experience Comfort and Independence',
-          description:
-              'Relax, recharge, and embrace the freedom of traveling solo with a comfortable and secure environment just for you.',
-        ),
-      ];
+    OnboardingSlide(
+      image: AppAssets.onboarding1,
+      title: 'Quality time with Family in comfort stay and safe',
+      description: 'Create unforgettable memories with your loved ones in a place that offers both comfort and safety.',
+    ),
+    OnboardingSlide(
+      image: AppAssets.onboarding2,
+      title: 'Your Perfect Stay for Every Business Journey',
+      description:
+          'Enjoy a seamless blend of comfort, convenience, and productivity designed to support your business trip.',
+      imageAlignment: .747,
+    ),
+    OnboardingSlide(
+      image: AppAssets.onboarding3,
+      title: 'Experience Comfort and Independence',
+      description:
+          'Relax, recharge, and embrace the freedom of traveling solo with a comfortable and secure environment just for you.',
+    ),
+  ];
 
   @override
   bool isCompleted() => _prefs.getBool(_key) ?? false;

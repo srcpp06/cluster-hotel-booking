@@ -13,22 +13,22 @@ class UserModel extends User {
   final String password;
 
   factory UserModel.fromJson(Map<String, dynamic> json) => UserModel(
-        id: json['id'] as String,
-        name: json['name'] as String,
-        email: json['email'] as String?,
-        phone: json['phone'] as String?,
-        avatarUrl: json['avatar_url'] as String?,
-        password: json['password'] as String,
-      );
+    id: json['id'] as String,
+    name: json['name'] as String,
+    email: json['email'] as String?,
+    phone: json['phone'] as String?,
+    avatarUrl: json['avatar_url'] as String?,
+    password: json['password'] as String,
+  );
 
   Map<String, dynamic> toJson() => {
-        'id': id,
-        'name': name,
-        'email': email,
-        'phone': phone,
-        'avatar_url': avatarUrl,
-        'password': password,
-      };
+    'id': id,
+    'name': name,
+    'email': email,
+    'phone': phone,
+    'avatar_url': avatarUrl,
+    'password': password,
+  };
 
   UserModel withPassword(String value) =>
       UserModel(id: id, name: name, email: email, phone: phone, avatarUrl: avatarUrl, password: value);

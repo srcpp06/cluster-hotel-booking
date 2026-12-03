@@ -2,19 +2,16 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import 'app_button.dart';
+import '../constants/app_icons.dart';
+import 'app_icon.dart';
 
 /// Shows a floating rounded sheet over a blurred, dimmed backdrop,
 /// matching the modal style used throughout the kit.
-Future<T?> showAppBottomSheet<T>(
-  BuildContext context, {
-  required WidgetBuilder builder,
-  bool isDismissible = true,
-}) {
+Future<T?> showAppBottomSheet<T>(BuildContext context, {required WidgetBuilder builder, bool isDismissible = true}) {
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
@@ -68,10 +65,7 @@ class AppSheetSurface extends StatelessWidget {
               child: Container(
                 width: 60.w,
                 height: 4.w,
-                decoration: BoxDecoration(
-                  color: AppColors.greyscale30,
-                  borderRadius: BorderRadius.circular(100.r),
-                ),
+                decoration: BoxDecoration(color: AppColors.greyscale30, borderRadius: BorderRadius.circular(100.r)),
               ),
             ),
             SizedBox(height: 16.w),
@@ -110,7 +104,7 @@ class SuccessSheetContent extends StatelessWidget {
             width: 28.r,
             height: 28.r,
             decoration: const BoxDecoration(color: AppColors.primary50, shape: BoxShape.circle),
-            child: Icon(Symbols.check_rounded, size: 18.r, color: AppColors.greyscale0, weight: 700),
+            child: AppIcon(AppIcons.check, size: 18, color: AppColors.greyscale0),
           ),
           SizedBox(height: 23.w),
           Text(title, textAlign: TextAlign.center, style: AppTextStyles.title1),

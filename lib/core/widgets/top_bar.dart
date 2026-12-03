@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_shadows.dart';
 import '../theme/app_text_styles.dart';
+import '../constants/app_icons.dart';
+import 'app_icon.dart';
 
 /// Floating rounded header card with a back chevron, title and subtitle
 /// (e.g. "Terms & Conditions — Updated at 01 May 2025").
@@ -37,7 +38,7 @@ class TopBar extends StatelessWidget {
               onTap: onBack ?? () => context.pop(),
               child: SizedBox.square(
                 dimension: 24.r,
-                child: Icon(Symbols.chevron_left_rounded, size: 24.r, color: AppColors.greyscale100),
+                child: AppIcon(AppIcons.chevronLeft, size: 24, color: AppColors.greyscale100),
               ),
             ),
             SizedBox(width: 16.w),
@@ -48,7 +49,10 @@ class TopBar extends StatelessWidget {
                 children: [
                   Text(title, style: AppTextStyles.title1, maxLines: 1, overflow: TextOverflow.ellipsis),
                   if (subtitle != null)
-                    Text(subtitle!, style: AppTextStyles.helper1.copyWith(color: AppColors.greyscale75, fontWeight: FontWeight.w400)),
+                    Text(
+                      subtitle!,
+                      style: AppTextStyles.helper1.copyWith(color: AppColors.greyscale75, fontWeight: FontWeight.w400),
+                    ),
                 ],
               ),
             ),

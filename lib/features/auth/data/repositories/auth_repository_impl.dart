@@ -21,12 +21,12 @@ class AuthRepositoryImpl implements AuthRepository {
   }
 
   Failure _map(AuthException e) => switch (e.code) {
-        'not_found' => const NotFoundFailure('Account not found'),
-        'wrong_password' => const ValidationFailure('Password is wrong, please try again!', field: 'password'),
-        'already_registered' => const ConflictFailure('Account already registered'),
-        'invalid_otp' => const ValidationFailure('Invalid code', field: 'otp'),
-        _ => const UnexpectedFailure(),
-      };
+    'not_found' => const NotFoundFailure('Account not found'),
+    'wrong_password' => const ValidationFailure('Password is wrong, please try again!', field: 'password'),
+    'already_registered' => const ConflictFailure('Account already registered'),
+    'invalid_otp' => const ValidationFailure('Invalid code', field: 'otp'),
+    _ => const UnexpectedFailure(),
+  };
 
   @override
   Future<Result<User>> signIn(Credential credential, String password) =>

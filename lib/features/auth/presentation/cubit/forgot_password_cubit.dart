@@ -30,8 +30,9 @@ class ForgotPasswordState extends Equatable {
 
   bool get canContinue => Validators.isEmail(email) && status != FormStatus.submitting;
 
-  String? get confirmError =>
-      confirm.isNotEmpty && password.isNotEmpty && confirm != password ? 'Password not matched with password above!' : null;
+  String? get confirmError => confirm.isNotEmpty && password.isNotEmpty && confirm != password
+      ? 'Password not matched with password above!'
+      : null;
 
   bool get canCreate => password.isNotEmpty && confirm.isNotEmpty && status != FormStatus.submitting;
 
@@ -43,16 +44,15 @@ class ForgotPasswordState extends Equatable {
     String? password,
     String? confirm,
     FormStatus? status,
-  }) =>
-      ForgotPasswordState(
-        step: step ?? this.step,
-        email: email ?? this.email,
-        emailError: emailError != null ? emailError() : this.emailError,
-        linkSent: linkSent ?? this.linkSent,
-        password: password ?? this.password,
-        confirm: confirm ?? this.confirm,
-        status: status ?? this.status,
-      );
+  }) => ForgotPasswordState(
+    step: step ?? this.step,
+    email: email ?? this.email,
+    emailError: emailError != null ? emailError() : this.emailError,
+    linkSent: linkSent ?? this.linkSent,
+    password: password ?? this.password,
+    confirm: confirm ?? this.confirm,
+    status: status ?? this.status,
+  );
 
   @override
   List<Object?> get props => [step, email, emailError, linkSent, password, confirm, status];
@@ -73,10 +73,9 @@ class ForgotPasswordCubit extends Cubit<ForgotPasswordState> {
     emit(state.copyWith(status: FormStatus.submitting));
     final r = await _request(state.email.trim());
     r.fold(
-      (_) => emit(state.copyWith(
-        status: FormStatus.failure,
-        emailError: () => 'Email not found, please using registered email.',
-      )),
+      (_) => emit(
+        state.copyWith(status: FormStatus.failure, emailError: () => 'Email not found, please using registered email.'),
+      ),
       (_) => emit(state.copyWith(status: FormStatus.idle, linkSent: true)),
     );
   }

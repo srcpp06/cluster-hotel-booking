@@ -47,17 +47,16 @@ class LoginState extends Equatable {
     FormStatus? status,
     String? Function()? emailError,
     String? Function()? passwordError,
-  }) =>
-      LoginState(
-        tab: tab ?? this.tab,
-        email: email ?? this.email,
-        phone: phone ?? this.phone,
-        country: country ?? this.country,
-        password: password ?? this.password,
-        status: status ?? this.status,
-        emailError: emailError != null ? emailError() : this.emailError,
-        passwordError: passwordError != null ? passwordError() : this.passwordError,
-      );
+  }) => LoginState(
+    tab: tab ?? this.tab,
+    email: email ?? this.email,
+    phone: phone ?? this.phone,
+    country: country ?? this.country,
+    password: password ?? this.password,
+    status: status ?? this.status,
+    emailError: emailError != null ? emailError() : this.emailError,
+    passwordError: passwordError != null ? passwordError() : this.passwordError,
+  );
 
   @override
   List<Object?> get props => [tab, email, phone, country, password, status, emailError, passwordError];
@@ -68,12 +67,14 @@ class LoginCubit extends Cubit<LoginState> {
 
   final SignIn _signIn;
 
-  void tabChanged(int i) => emit(state.copyWith(
-        tab: CredentialType.values[i],
-        status: FormStatus.idle,
-        emailError: () => null,
-        passwordError: () => null,
-      ));
+  void tabChanged(int i) => emit(
+    state.copyWith(
+      tab: CredentialType.values[i],
+      status: FormStatus.idle,
+      emailError: () => null,
+      passwordError: () => null,
+    ),
+  );
 
   void emailChanged(String v) => emit(state.copyWith(email: v, emailError: () => null, status: FormStatus.idle));
 
@@ -89,15 +90,17 @@ class LoginCubit extends Cubit<LoginState> {
     emit(state.copyWith(status: FormStatus.submitting));
     final result = await _signIn(SignInParams(state.credential, state.password));
     result.fold(
-      (f) => emit(state.copyWith(
-        status: FormStatus.failure,
-        passwordError: () => f is ValidationFailure ? f.message : null,
-        emailError: () => f is NotFoundFailure
-            ? (state.tab == CredentialType.email
-                ? 'Email not found, please using registered email.'
-                : 'Phone not found, please using registered phone.')
-            : null,
-      )),
+      (f) => emit(
+        state.copyWith(
+          status: FormStatus.failure,
+          passwordError: () => f is ValidationFailure ? f.message : null,
+          emailError: () => f is NotFoundFailure
+              ? (state.tab == CredentialType.email
+                    ? 'Email not found, please using registered email.'
+                    : 'Phone not found, please using registered phone.')
+              : null,
+        ),
+      ),
       (_) => emit(state.copyWith(status: FormStatus.success)),
     );
   }

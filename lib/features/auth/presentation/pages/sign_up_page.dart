@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:go_router/go_router.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../../../../core/router/routes.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -26,6 +25,8 @@ import '../../../../core/widgets/step_progress.dart';
 import '../../domain/entities/credential.dart';
 import '../cubit/login_cubit.dart' show FormStatus;
 import '../cubit/sign_up_cubit.dart';
+import '../../../../core/constants/app_icons.dart';
+import '../../../../core/widgets/app_icon.dart';
 
 const _stepLabels = ['Account', 'Review', 'Verification'];
 
@@ -90,18 +91,11 @@ class _AccountStep extends StatelessWidget {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            AuthHeader(
-              title: 'Sign Up',
-              onClose: () => context.canPop() ? context.pop() : context.go(Routes.login),
-            ),
+            AuthHeader(title: 'Sign Up', onClose: () => context.canPop() ? context.pop() : context.go(Routes.login)),
             SizedBox(height: 16.w),
             StepProgress(count: 3, completed: state.progress, labels: _stepLabels),
             SizedBox(height: 16.w),
-            SegmentedTabs(
-              tabs: const ['Email', 'Phone'],
-              selectedIndex: state.tab.index,
-              onChanged: cubit.tabChanged,
-            ),
+            SegmentedTabs(tabs: const ['Email', 'Phone'], selectedIndex: state.tab.index, onChanged: cubit.tabChanged),
             SizedBox(height: 16.w),
             AppTextField(
               label: 'Name',
@@ -175,7 +169,12 @@ class _AccountStep extends StatelessWidget {
   TextEditingController _controller(BuildContext context, String key, String value) {
     final store = _ControllerStore.of(context);
     final c = store.putIfAbsent(key, () => TextEditingController(text: value));
-    if (c.text != value) c.value = TextEditingValue(text: value, selection: TextSelection.collapsed(offset: value.length));
+    if (c.text != value) {
+      c.value = TextEditingValue(
+        text: value,
+        selection: TextSelection.collapsed(offset: value.length),
+      );
+    }
     return c;
   }
 }
@@ -241,9 +240,9 @@ class _ReviewStep extends StatelessWidget {
         _DataCard(
           title: 'Review',
           rows: [
-            _DataRow(icon: Symbols.person_rounded, label: 'Name', value: state.name),
+            _DataRow(icon: AppIcons.user, label: 'Name', value: state.name),
             _DataRow(
-              icon: isEmail ? Symbols.alternate_email_rounded : Symbols.call_rounded,
+              icon: isEmail ? AppIcons.at : AppIcons.phone,
               label: isEmail ? 'Email' : 'Phone',
               value: isEmail ? state.email : state.credential.value,
             ),
@@ -326,7 +325,7 @@ class _VerificationStep extends StatelessWidget {
         ],
         SizedBox(height: 16.w),
         InfoAlert(
-          icon: Symbols.info_rounded,
+          icon: AppIcons.info,
           title: isEmail ? 'Check your email' : 'Check SMS notification',
           message: 'for get access to OTP',
         ),
@@ -351,7 +350,7 @@ class _AlreadyRegisteredStep extends StatelessWidget {
           title: 'You are registered',
           rows: [
             _DataRow(
-              icon: isEmail ? Symbols.alternate_email_rounded : Symbols.call_rounded,
+              icon: isEmail ? AppIcons.at : AppIcons.phone,
               label: isEmail ? 'Email' : 'Phone',
               value: isEmail ? Validators.maskEmail(state.email) : Validators.maskPhone(state.credential.value),
             ),
@@ -387,7 +386,10 @@ class _DataCard extends StatelessWidget {
         children: [
           Text(title, style: AppTextStyles.title1),
           SizedBox(height: 4.w),
-          Text('Please review your data in below', style: AppTextStyles.paragraph1.copyWith(color: AppColors.greyscale75)),
+          Text(
+            'Please review your data in below',
+            style: AppTextStyles.paragraph1.copyWith(color: AppColors.greyscale75),
+          ),
           SizedBox(height: 16.w),
           const DashedDivider(),
           for (final r in rows) ...[SizedBox(height: 16.w), r],
@@ -401,7 +403,7 @@ class _DataCard extends StatelessWidget {
 class _DataRow extends StatelessWidget {
   const _DataRow({required this.icon, required this.label, required this.value});
 
-  final IconData icon;
+  final String icon;
   final String label;
   final String value;
 
@@ -410,11 +412,18 @@ class _DataRow extends StatelessWidget {
     final muted = AppTextStyles.paragraph1.copyWith(color: AppColors.greyscale75);
     return Row(
       children: [
-        Icon(icon, size: 20.r, color: AppColors.greyscale75),
+        AppIcon(icon, size: 20, color: AppColors.greyscale75),
         SizedBox(width: 10.w),
         Text(label, style: muted),
         SizedBox(width: 12.w),
-        Expanded(child: Text(value, textAlign: TextAlign.right, style: AppTextStyles.paragraph1, overflow: TextOverflow.ellipsis)),
+        Expanded(
+          child: Text(
+            value,
+            textAlign: TextAlign.right,
+            style: AppTextStyles.paragraph1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
       ],
     );
   }

@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
-import 'package:material_symbols_icons/symbols.dart';
 
 import '../theme/app_colors.dart';
 import '../theme/app_text_styles.dart';
 import '../utils/countries.dart';
 import 'app_text_field.dart';
 import 'country_code_sheet.dart';
+import '../constants/app_icons.dart';
+import 'app_icon.dart';
 
 /// Phone input with a tappable country-code prefix (flag + dial code).
 class PhoneField extends StatelessWidget {
@@ -54,7 +55,7 @@ class PhoneField extends StatelessWidget {
             Text(country.dialCode, style: AppTextStyles.paragraph1),
             if (showChevron) ...[
               SizedBox(width: 2.w),
-              Icon(Symbols.keyboard_arrow_down_rounded, size: 20.r, color: AppColors.greyscale75),
+              AppIcon(AppIcons.chevronDown, size: 20, color: AppColors.greyscale75),
             ],
           ],
         ),

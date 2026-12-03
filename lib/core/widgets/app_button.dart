@@ -50,10 +50,10 @@ class AppButton extends StatelessWidget {
   final bool isLoading;
 
   double get _height => switch (size) {
-        AppButtonSize.large => 52,
-        AppButtonSize.medium => 48,
-        AppButtonSize.small => 40,
-      };
+    AppButtonSize.large => 52,
+    AppButtonSize.medium => 48,
+    AppButtonSize.small => 40,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -95,7 +95,11 @@ class AppButton extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (leading != null) ...[leading!, SizedBox(width: 8.w)],
-                Text(label, style: style.copyWith(color: fg), textAlign: TextAlign.center),
+                Text(
+                  label,
+                  style: style.copyWith(color: fg),
+                  textAlign: TextAlign.center,
+                ),
               ],
             ),
     );
@@ -103,11 +107,7 @@ class AppButton extends StatelessWidget {
     return Material(
       color: Colors.transparent,
       borderRadius: radius,
-      child: InkWell(
-        borderRadius: radius,
-        onTap: enabled ? onPressed : null,
-        child: child,
-      ),
+      child: InkWell(borderRadius: radius, onTap: enabled ? onPressed : null, child: child),
     );
   }
 }

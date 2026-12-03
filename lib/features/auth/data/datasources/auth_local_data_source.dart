@@ -21,7 +21,6 @@ class AuthLocalDataSource {
 
   static const _usersKey = 'auth.users';
   static const _sessionKey = 'auth.session';
-  
 
   /// Demo account that is always available.
   static const demoUser = UserModel(

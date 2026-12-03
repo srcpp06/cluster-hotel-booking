@@ -8,16 +8,15 @@ import 'app_colors.dart';
 abstract final class AppTextStyles {
   static const fontFamily = 'Poppins';
 
-  static TextStyle _s(double size, FontWeight weight, {double? lineHeight}) =>
-      TextStyle(
-        fontFamily: fontFamily,
-        fontSize: size.sp,
-        fontWeight: weight,
-        // Figma "normal" line height for Poppins is 1.5× the font size.
-        height: lineHeight == null ? 1.5 : lineHeight / size,
-        color: AppColors.greyscale100,
-        leadingDistribution: TextLeadingDistribution.even,
-      );
+  static TextStyle _s(double size, FontWeight weight, {double? lineHeight}) => TextStyle(
+    fontFamily: fontFamily,
+    fontSize: size.sp,
+    fontWeight: weight,
+    // Figma "normal" line height for Poppins is 1.5× the font size.
+    height: lineHeight == null ? 1.5 : lineHeight / size,
+    color: AppColors.greyscale100,
+    leadingDistribution: TextLeadingDistribution.even,
+  );
 
   /// Poppins SemiBold 40
   static TextStyle get headline1 => _s(40, FontWeight.w600);

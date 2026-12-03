@@ -20,7 +20,9 @@ class SocialLoginRow extends StatelessWidget {
       children: [
         for (final p in SocialProvider.values) ...[
           if (p.index > 0) SizedBox(width: 12.w),
-          Expanded(child: _SocialButton(provider: p, onTap: () => onPressed(p))),
+          Expanded(
+            child: _SocialButton(provider: p, onTap: () => onPressed(p)),
+          ),
         ],
       ],
     );
@@ -34,10 +36,10 @@ class _SocialButton extends StatelessWidget {
   final VoidCallback onTap;
 
   String get _asset => switch (provider) {
-        SocialProvider.google => AppAssets.google,
-        SocialProvider.facebook => AppAssets.facebook,
-        SocialProvider.apple => AppAssets.apple,
-      };
+    SocialProvider.google => AppAssets.google,
+    SocialProvider.facebook => AppAssets.facebook,
+    SocialProvider.apple => AppAssets.apple,
+  };
 
   @override
   Widget build(BuildContext context) {
@@ -55,7 +57,9 @@ class _SocialButton extends StatelessWidget {
         child: InkWell(
           borderRadius: radius,
           onTap: onTap,
-          child: Center(child: SvgPicture.asset(_asset, width: 24.r, height: 24.r)),
+          child: Center(
+            child: SvgPicture.asset(_asset, width: 24.r, height: 24.r),
+          ),
         ),
       ),
     );

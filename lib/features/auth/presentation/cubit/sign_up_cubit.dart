@@ -39,8 +39,9 @@ class SignUpState extends Equatable {
   Credential get credential =>
       tab == CredentialType.email ? Credential.email(email.trim()) : Credential.phone('${country.dialCode}$phone');
 
-  String? get confirmError =>
-      confirm.isNotEmpty && password.isNotEmpty && confirm != password ? 'Password not matched with password above!' : null;
+  String? get confirmError => confirm.isNotEmpty && password.isNotEmpty && confirm != password
+      ? 'Password not matched with password above!'
+      : null;
 
   bool get canSignUp {
     final idOk = tab == CredentialType.email ? Validators.isEmail(email) : Validators.isPhone(phone);
@@ -49,10 +50,10 @@ class SignUpState extends Equatable {
 
   /// Number of filled progress segments for the current step.
   int get progress => switch (step) {
-        SignUpStep.account || SignUpStep.alreadyRegistered => 0,
-        SignUpStep.review => 1,
-        SignUpStep.verification => 2,
-      };
+    SignUpStep.account || SignUpStep.alreadyRegistered => 0,
+    SignUpStep.review => 1,
+    SignUpStep.verification => 2,
+  };
 
   SignUpState copyWith({
     SignUpStep? step,
@@ -66,24 +67,22 @@ class SignUpState extends Equatable {
     bool? agreed,
     String? otp,
     FormStatus? status,
-  }) =>
-      SignUpState(
-        step: step ?? this.step,
-        tab: tab ?? this.tab,
-        name: name ?? this.name,
-        email: email ?? this.email,
-        phone: phone ?? this.phone,
-        country: country ?? this.country,
-        password: password ?? this.password,
-        confirm: confirm ?? this.confirm,
-        agreed: agreed ?? this.agreed,
-        otp: otp ?? this.otp,
-        status: status ?? this.status,
-      );
+  }) => SignUpState(
+    step: step ?? this.step,
+    tab: tab ?? this.tab,
+    name: name ?? this.name,
+    email: email ?? this.email,
+    phone: phone ?? this.phone,
+    country: country ?? this.country,
+    password: password ?? this.password,
+    confirm: confirm ?? this.confirm,
+    agreed: agreed ?? this.agreed,
+    otp: otp ?? this.otp,
+    status: status ?? this.status,
+  );
 
   @override
-  List<Object?> get props =>
-      [step, tab, name, email, phone, country, password, confirm, agreed, otp, status];
+  List<Object?> get props => [step, tab, name, email, phone, country, password, confirm, agreed, otp, status];
 }
 
 class SignUpCubit extends Cubit<SignUpState> {
@@ -103,21 +102,15 @@ class SignUpCubit extends Cubit<SignUpState> {
   void agreedChanged(bool v) => emit(state.copyWith(agreed: v));
 
   /// Prefills the form from a social provider and jumps to the review step.
-  void prefillFromSocial({required String name, required String email}) => emit(state.copyWith(
-        tab: CredentialType.email,
-        name: name,
-        email: email,
-      ));
+  void prefillFromSocial({required String name, required String email}) =>
+      emit(state.copyWith(tab: CredentialType.email, name: name, email: email));
 
   Future<void> submitAccount() async {
     if (!state.canSignUp) return;
     emit(state.copyWith(status: FormStatus.submitting));
     final registered = await _checkRegistered(state.credential);
     final exists = registered.fold((_) => false, (v) => v);
-    emit(state.copyWith(
-      status: FormStatus.idle,
-      step: exists ? SignUpStep.alreadyRegistered : SignUpStep.review,
-    ));
+    emit(state.copyWith(status: FormStatus.idle, step: exists ? SignUpStep.alreadyRegistered : SignUpStep.review));
   }
 
   void back() {
@@ -136,10 +129,12 @@ class SignUpCubit extends Cubit<SignUpState> {
     if (!state.agreed) return;
     emit(state.copyWith(status: FormStatus.submitting));
     final r = await _signUp(SignUpParams(name: state.name, credential: state.credential, password: state.password));
-    emit(state.copyWith(
-      status: FormStatus.idle,
-      step: r.isSuccess ? SignUpStep.verification : SignUpStep.alreadyRegistered,
-    ));
+    emit(
+      state.copyWith(
+        status: FormStatus.idle,
+        step: r.isSuccess ? SignUpStep.verification : SignUpStep.alreadyRegistered,
+      ),
+    );
   }
 
   Future<void> otpDigit(String d) async {
