@@ -1,0 +1,125 @@
+import 'dart:ui';
+
+import 'package:flutter/material.dart';
+import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:material_symbols_icons/symbols.dart';
+
+import '../theme/app_colors.dart';
+import '../theme/app_text_styles.dart';
+import 'app_button.dart';
+
+/// Shows a floating rounded sheet over a blurred, dimmed backdrop,
+/// matching the modal style used throughout the kit.
+Future<T?> showAppBottomSheet<T>(
+  BuildContext context, {
+  required WidgetBuilder builder,
+  bool isDismissible = true,
+}) {
+  return showModalBottomSheet<T>(
+    context: context,
+    isScrollControlled: true,
+    isDismissible: isDismissible,
+    enableDrag: isDismissible,
+    useSafeArea: true,
+    backgroundColor: Colors.transparent,
+    barrierColor: Colors.transparent,
+    builder: (ctx) => Stack(
+      children: [
+        Positioned.fill(
+          child: GestureDetector(
+            onTap: isDismissible ? () => Navigator.of(ctx).pop() : null,
+            child: BackdropFilter(
+              filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+              child: const ColoredBox(color: AppColors.barrier),
+            ),
+          ),
+        ),
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: Padding(
+            padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.w + MediaQuery.viewInsetsOf(ctx).bottom),
+            child: AppSheetSurface(child: builder(ctx)),
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// White rounded container with the grab handle at the top.
+class AppSheetSurface extends StatelessWidget {
+  const AppSheetSurface({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: AppColors.greyscale0,
+      borderRadius: BorderRadius.circular(16.r),
+      clipBehavior: Clip.antiAlias,
+      child: Padding(
+        padding: EdgeInsets.fromLTRB(24.w, 16.w, 24.w, 24.w),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Center(
+              child: Container(
+                width: 60.w,
+                height: 4.w,
+                decoration: BoxDecoration(
+                  color: AppColors.greyscale30,
+                  borderRadius: BorderRadius.circular(100.r),
+                ),
+              ),
+            ),
+            SizedBox(height: 16.w),
+            Flexible(child: child),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// "Congratulation!" style success content with a check badge and an action.
+class SuccessSheetContent extends StatelessWidget {
+  const SuccessSheetContent({
+    super.key,
+    required this.title,
+    required this.message,
+    required this.actionLabel,
+    required this.onAction,
+  });
+
+  final String title;
+  final String message;
+  final String actionLabel;
+  final VoidCallback onAction;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: EdgeInsets.zero,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          SizedBox(height: 8.w),
+          Container(
+            width: 28.r,
+            height: 28.r,
+            decoration: const BoxDecoration(color: AppColors.primary50, shape: BoxShape.circle),
+            child: Icon(Symbols.check_rounded, size: 18.r, color: AppColors.greyscale0, weight: 700),
+          ),
+          SizedBox(height: 23.w),
+          Text(title, textAlign: TextAlign.center, style: AppTextStyles.title1),
+          SizedBox(height: 6.w),
+          Text(message, textAlign: TextAlign.center, style: AppTextStyles.paragraph1),
+          SizedBox(height: 21.w),
+          AppButton(label: actionLabel, onPressed: onAction),
+        ],
+      ),
+    );
+  }
+}
