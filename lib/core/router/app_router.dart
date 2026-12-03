@@ -13,15 +13,19 @@ import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/onboarding/presentation/pages/splash_page.dart';
 import '../../features/home/presentation/cubit/home_cubit.dart';
 import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/hotel/presentation/cubit/hotel_detail_cubit.dart';
 import '../../features/hotel/presentation/cubit/hotel_list_cubit.dart';
 import '../../features/hotel/presentation/cubit/location_search_cubit.dart';
 import '../../features/hotel/presentation/cubit/search_cubit.dart';
 import '../../features/hotel/presentation/pages/check_in_date_page.dart';
 import '../../features/hotel/presentation/pages/duration_page.dart';
 import '../../features/hotel/presentation/pages/guest_room_page.dart';
+import '../../features/hotel/presentation/pages/hotel_detail_page.dart';
 import '../../features/hotel/presentation/pages/hotel_list_page.dart';
 import '../../features/hotel/presentation/pages/hotel_map_page.dart';
+import '../../features/hotel/presentation/pages/hotel_sub_pages.dart';
 import '../../features/hotel/presentation/pages/location_search_page.dart';
+import '../../features/hotel/presentation/pages/room_pages.dart';
 import '../di/injection.dart';
 import 'routes.dart';
 
@@ -32,7 +36,10 @@ final appRouter = GoRouter(
     GoRoute(path: Routes.onboarding, builder: (_, _) => const OnboardingPage()),
     GoRoute(
       path: Routes.login,
-      builder: (_, _) => BlocProvider(create: (_) => sl<LoginCubit>(), child: const LoginPage()),
+      builder: (_, state) => BlocProvider(
+        create: (_) => sl<LoginCubit>(),
+        child: LoginPage(required: state.extra == true),
+      ),
     ),
     GoRoute(
       path: Routes.forgotPassword,
@@ -81,10 +88,47 @@ final appRouter = GoRouter(
       path: Routes.wishlist,
       builder: (_, _) => BlocProvider(create: (_) => sl<HotelListCubit>()..loadWishlist(), child: const WishlistPage()),
     ),
-    GoRoute(path: '/hotel/:id', builder: (_, _) => const _ComingSoon('Hotel detail')),
+    GoRoute(
+      path: '/hotel/:id',
+      builder: (_, state) => BlocProvider(
+        create: (_) => sl<HotelDetailCubit>()..load(state.pathParameters['id']!),
+        child: const HotelDetailPage(),
+      ),
+      routes: [
+        _hotelRoute('gallery', (ctx, _) {
+          final h = ctx.read<HotelDetailCubit>().state.hotel!;
+          return GalleryPage(title: h.name, groups: h.photos);
+        }),
+        _hotelRoute('facilities', (_, _) => const FacilitiesPage()),
+        _hotelRoute('reviews', (ctx, _) {
+          final h = ctx.read<HotelDetailCubit>().state.hotel!;
+          return ReviewsPage(title: 'Hotel review', reviews: h.reviews);
+        }),
+        _hotelRoute('location', (_, _) => const HotelLocationPage()),
+        _hotelRoute('nearby', (_, _) => const NearbyPage()),
+        _hotelRoute('rooms', (_, _) => const RoomListPage()),
+        _hotelRoute('rooms/:roomId', (_, s) => RoomDetailPage(roomId: s.pathParameters['roomId']!)),
+        _hotelRoute('rooms/:roomId/gallery', (_, s) => RoomGalleryPage(roomId: s.pathParameters['roomId']!)),
+        _hotelRoute('rooms/:roomId/reviews', (ctx, s) {
+          final h = ctx.read<HotelDetailCubit>().state.hotel!;
+          final room = h.rooms.firstWhere((r) => r.id == s.pathParameters['roomId']);
+          return ReviewsPage(title: 'Room review', subtitle: room.name, reviews: h.reviews);
+        }),
+      ],
+    ),
+    GoRoute(path: Routes.checkout, builder: (_, _) => const _ComingSoon('Checkout')),
     GoRoute(path: Routes.myBookings, builder: (_, _) => const _ComingSoon('My booking')),
     GoRoute(path: '/bookings/:id', builder: (_, _) => const _ComingSoon('Booking detail')),
   ],
+);
+
+/// Hotel sub page sharing the detail page's cubit (passed as `extra`).
+GoRoute _hotelRoute(String path, Widget Function(BuildContext, GoRouterState) builder) => GoRoute(
+  path: path,
+  builder: (_, state) => BlocProvider.value(
+    value: state.extra! as HotelDetailCubit,
+    child: Builder(builder: (ctx) => builder(ctx, state)),
+  ),
 );
 
 class _ComingSoon extends StatelessWidget {

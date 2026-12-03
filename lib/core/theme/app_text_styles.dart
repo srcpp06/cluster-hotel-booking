@@ -15,6 +15,8 @@ abstract final class AppTextStyles {
     // Figma "normal" line height for Poppins is 1.5× the font size.
     height: lineHeight == null ? 1.5 : lineHeight / size,
     color: AppColors.greyscale100,
+    // Material 3 body styles add 0.25 tracking; Figma uses none.
+    letterSpacing: 0,
     leadingDistribution: TextLeadingDistribution.even,
   );
 
@@ -50,6 +52,9 @@ abstract final class AppTextStyles {
 
   /// Poppins Medium 12
   static TextStyle get paragraph2Medium => _s(12, FontWeight.w500);
+
+  /// 12/700 label used by compact outline buttons ("View more", "View on Map").
+  static TextStyle get label => _s(12, FontWeight.w700);
 
   /// Poppins Medium 10
   static TextStyle get helper1 => _s(10, FontWeight.w500);

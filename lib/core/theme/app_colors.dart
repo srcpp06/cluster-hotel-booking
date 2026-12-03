@@ -57,6 +57,7 @@ abstract final class AppColors {
   static const skeletonCover = Color(0xFFE7EAF2);
 
   static const info = Color(0xFF4285F4);
+  static const warningToast = Color(0xFFFFB700);
 
   static const barrier = Color(0x66000000);
 }

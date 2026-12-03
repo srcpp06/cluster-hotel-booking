@@ -84,14 +84,14 @@ class AppButton extends StatelessWidget {
     final child = Container(
       height: _height.w,
       width: expand ? double.infinity : null,
-      padding: EdgeInsets.symmetric(horizontal: 24.w),
+      padding: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
         color: bg,
         borderRadius: radius,
         border: isPrimary ? null : Border.all(color: AppColors.greyscale30),
         boxShadow: isPrimary ? null : AppShadows.xSmall,
       ),
-      alignment: Alignment.center,
+      alignment: expand ? Alignment.center : null,
       child: isLoading
           ? SizedBox.square(
               dimension: 20.r,

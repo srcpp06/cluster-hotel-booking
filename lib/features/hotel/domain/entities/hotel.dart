@@ -24,11 +24,47 @@ enum Facility {
   final String label;
 }
 
+/// A titled set of photos ("Exterior", "Lobby", "Bedroom"…).
+class PhotoGroup extends Equatable {
+  const PhotoGroup(this.title, this.images);
+
+  final String title;
+  final List<String> images;
+
+  @override
+  List<Object?> get props => [title, images];
+}
+
+/// A titled list of text-only amenities ("Health & Beauty": Doctor, Salon…).
+class AmenityGroup extends Equatable {
+  const AmenityGroup(this.title, this.items);
+
+  final String title;
+  final List<String> items;
+
+  @override
+  List<Object?> get props => [title, items];
+}
+
+/// "Accommodation policy" entry.
+class Policy extends Equatable {
+  const Policy(this.title, this.description);
+
+  final String title;
+  final String description;
+
+  @override
+  List<Object?> get props => [title, description];
+}
+
+enum PlaceCategory { restaurant, landmark, entertainment, beach, shopping }
+
 class NearbyPlace extends Equatable {
-  const NearbyPlace({required this.name, required this.category, required this.distance});
+  const NearbyPlace({required this.name, required this.category, required this.type, required this.distance});
 
   final String name;
   final String category;
+  final PlaceCategory type;
 
   /// Pre-formatted straight-line distance ("5m", "2.4km").
   final String distance;
@@ -99,6 +135,9 @@ class Room extends Equatable {
     required this.bedroom,
     required this.bathroom,
     required this.offers,
+    required this.photos,
+    this.refundable = false,
+    this.reschedulable = false,
   });
 
   final String id;
@@ -116,6 +155,11 @@ class Room extends Equatable {
   final List<Facility> bedroom;
   final List<Facility> bathroom;
   final List<RoomOffer> offers;
+
+  /// "Bedroom" / "Bathroom" photo sets for the room image preview.
+  final List<PhotoGroup> photos;
+  final bool refundable;
+  final bool reschedulable;
 
   int get fromPrice => offers.map((o) => o.price).reduce((a, b) => a < b ? a : b);
 
@@ -143,6 +187,9 @@ class Hotel extends Equatable {
     required this.reviews,
     required this.nearby,
     required this.mapPosition,
+    required this.photos,
+    required this.amenities,
+    required this.policies,
     this.stars = 5,
     this.refundable = true,
     this.checkIn = '14:00-23:59',
@@ -179,6 +226,13 @@ class Hotel extends Equatable {
 
   /// Relative (0..1) position of the hotel pin on the static map artwork.
   final ({double x, double y}) mapPosition;
+
+  /// Grouped photos for the "Image preview" page.
+  final List<PhotoGroup> photos;
+
+  /// Extra amenity sections of the facilities page.
+  final List<AmenityGroup> amenities;
+  final List<Policy> policies;
 
   /// Hotel class (1–5 stars).
   final int stars;

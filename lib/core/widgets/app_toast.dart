@@ -38,23 +38,35 @@ abstract final class AppToast {
 }
 
 class AppToastView extends StatelessWidget {
-  const AppToastView({super.key, required this.message});
+  const AppToastView({super.key, required this.message})
+    : color = AppColors.info,
+      icon = AppIcons.check,
+      foreground = AppColors.greyscale0;
+
+  /// Yellow variant ("You must log in to continue").
+  const AppToastView.warning({super.key, required this.message})
+    : color = AppColors.warningToast,
+      icon = AppIcons.warning,
+      foreground = AppColors.greyscale100;
 
   final String message;
+  final Color color;
+  final String icon;
+  final Color foreground;
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: AppColors.info,
+      color: color,
       borderRadius: BorderRadius.circular(12.r),
       child: Padding(
         padding: EdgeInsets.all(12.w),
         child: Row(
           children: [
-            const AppIcon(AppIcons.check, size: 20, color: AppColors.greyscale0),
+            AppIcon(icon, size: 20, color: foreground),
             SizedBox(width: 12.w),
             Expanded(
-              child: Text(message, style: AppTextStyles.paragraph2.copyWith(color: AppColors.greyscale0)),
+              child: Text(message, style: AppTextStyles.paragraph2.copyWith(color: foreground)),
             ),
           ],
         ),

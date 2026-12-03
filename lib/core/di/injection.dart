@@ -16,6 +16,7 @@ import '../../features/hotel/data/datasources/hotel_local_data_source.dart';
 import '../../features/hotel/data/repositories/hotel_repository_impl.dart';
 import '../../features/hotel/domain/repositories/hotel_repository.dart';
 import '../../features/hotel/domain/usecases/hotel_usecases.dart';
+import '../../features/hotel/presentation/cubit/hotel_detail_cubit.dart';
 import '../../features/hotel/presentation/cubit/hotel_list_cubit.dart';
 import '../../features/hotel/presentation/cubit/location_search_cubit.dart';
 import '../../features/hotel/presentation/cubit/search_cubit.dart';
@@ -60,7 +61,8 @@ Future<void> configureDependencies({Clock clock = const Clock()}) async {
     ..registerLazySingleton(() => ToggleWishlist(sl()))
     ..registerLazySingleton(() => SearchCubit(sl()))
     ..registerFactory(() => LocationSearchCubit(sl()))
-    ..registerFactory(() => HotelListCubit(sl(), sl(), sl()));
+    ..registerFactory(() => HotelListCubit(sl(), sl(), sl()))
+    ..registerFactory(() => HotelDetailCubit(sl(), sl(), sl(), sl()));
 
   // Bookings
   sl

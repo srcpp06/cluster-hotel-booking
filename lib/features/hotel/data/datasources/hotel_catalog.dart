@@ -30,11 +30,96 @@ abstract final class HotelCatalog {
   );
 
   static const _nearby = [
-    NearbyPlace(name: 'Veranda Restaurant', category: 'Restaurants', distance: '5m'),
-    NearbyPlace(name: 'Prinsesse Resort Ciloto', category: 'Landmarks', distance: '524m'),
-    NearbyPlace(name: 'Rabbit Village', category: 'Entertainment & games', distance: '2.4km'),
-    NearbyPlace(name: 'Sanur Beach', category: 'Beaches', distance: '650m'),
-    NearbyPlace(name: 'Icon Bali Mall', category: 'Shopping', distance: '1.2km'),
+    NearbyPlace(name: 'Veranda Restaurant', category: 'Restaurants', type: PlaceCategory.restaurant, distance: '5m'),
+    NearbyPlace(name: 'Prinsesse Resort Ciloto', category: 'Landmarks', type: PlaceCategory.landmark, distance: '524m'),
+    NearbyPlace(
+      name: 'Rabbit Village',
+      category: 'Entertainment & games',
+      type: PlaceCategory.entertainment,
+      distance: '2.4km',
+    ),
+    NearbyPlace(name: 'Sanur Beach', category: 'Beaches', type: PlaceCategory.beach, distance: '650m'),
+    NearbyPlace(name: 'Icon Bali Mall', category: 'Shopping', type: PlaceCategory.shopping, distance: '1.2km'),
+  ];
+
+  static const _photos = [
+    PhotoGroup('Exterior', [
+      '$_img/hotels/hotel_4.jpg',
+      '$_img/hotels/hotel_2.jpg',
+      '$_img/hotels/hotel_3.jpg',
+      '$_img/hotels/hotel_8.jpg',
+      '$_img/hotels/hotel_5.jpg',
+    ]),
+    PhotoGroup('Lobby', [
+      '$_img/hotels/lobby.jpg',
+      '$_img/hotels/hotel_9.jpg',
+      '$_img/hotels/lounge.jpg',
+      '$_img/hotels/courtyard.jpg',
+      '$_img/rooms/living_room.jpg',
+    ]),
+    PhotoGroup('Bedroom', [
+      '$_img/rooms/bedroom_white.jpg',
+      '$_img/rooms/bedroom_white_2.jpg',
+      '$_img/rooms/bedroom_grey.jpg',
+      '$_img/rooms/deluxe.jpg',
+      '$_img/rooms/suite.jpg',
+    ]),
+    PhotoGroup('Bathroom', [
+      '$_img/rooms/bathtub.jpg',
+      '$_img/rooms/bathtub_2.jpg',
+      '$_img/rooms/deluxe_2.jpg',
+      '$_img/rooms/standard.jpg',
+      '$_img/rooms/chair.jpg',
+    ]),
+    PhotoGroup('Swimming pool', [
+      '$_img/hotels/sanur_resort.jpg',
+      '$_img/hotels/hotel_6.jpg',
+      '$_img/hotels/hotel_7.jpg',
+      '$_img/hotels/hotel_3.jpg',
+      '$_img/hotels/hotel_5.jpg',
+    ]),
+  ];
+
+  static const _roomPhotos = [
+    PhotoGroup('Bedroom', [
+      '$_img/rooms/bedroom_white.jpg',
+      '$_img/rooms/deluxe.jpg',
+      '$_img/rooms/deluxe_2.jpg',
+      '$_img/rooms/bedroom_view.jpg',
+      '$_img/rooms/bedroom_grey.jpg',
+      '$_img/rooms/suite.jpg',
+      '$_img/rooms/standard.jpg',
+    ]),
+    PhotoGroup('Bathroom', [
+      '$_img/rooms/bathtub.jpg',
+      '$_img/rooms/bathtub_2.jpg',
+      '$_img/rooms/deluxe_2.jpg',
+      '$_img/rooms/standard.jpg',
+      '$_img/rooms/chair.jpg',
+      '$_img/rooms/living_room.jpg',
+      '$_img/rooms/living_room_2.jpg',
+    ]),
+  ];
+
+  static const _amenities = [
+    AmenityGroup('Health & Beauty', ['Doctor', 'Medicine', 'Salon', 'Barber']),
+    AmenityGroup('Business needs', ['Meeting room', 'Business center']),
+  ];
+
+  static const _policies = [
+    Policy(
+      'Required documents',
+      'Upon check-in, you are required to bring ID Card. The required documents can be in the form of soft copy.',
+    ),
+    Policy(
+      'Minimum age policy',
+      'Minimum age to check-in is 16. Minor guests must be accompanied by adults upon check-in.',
+    ),
+    Policy('Breakfast', 'Breakfast is available from 06:00 - 10:00 local time.'),
+    Policy('Deposit', 'Guests no need to pay a deposit at check-in.'),
+    Policy('Smoking', 'Smoking is allowed only in the designated smoking area.'),
+    Policy('Alcohol', 'No alcohol drinks allowed.'),
+    Policy('Pets', 'Pets are not allowed in the accommodation.'),
   ];
 
   static const _facilities = [
@@ -78,6 +163,7 @@ abstract final class HotelCatalog {
       bed: 'King bed',
       bedroom: _bedroom,
       bathroom: _bathroom,
+      photos: _roomPhotos,
       offers: [
         RoomOffer(
           id: '$hotelId-deluxe-ro',
@@ -106,6 +192,9 @@ abstract final class HotelCatalog {
       bed: 'King bed',
       bedroom: _bedroom,
       bathroom: _bathroom,
+      photos: _roomPhotos,
+      refundable: true,
+      reschedulable: true,
       offers: [
         RoomOffer(
           id: '$hotelId-suite-ro',
@@ -113,7 +202,7 @@ abstract final class HotelCatalog {
           breakfast: 'No breakfast',
           originalPrice: base + 150,
           price: base + 100,
-          roomsLeft: 2,
+          roomsLeft: hotelId == 'sanur-resort' ? 0 : 2,
         ),
         RoomOffer(
           id: '$hotelId-suite-bf',
@@ -121,7 +210,7 @@ abstract final class HotelCatalog {
           breakfast: '2 pax breakfast',
           originalPrice: base + 150,
           price: base + 120,
-          roomsLeft: 2,
+          roomsLeft: hotelId == 'sanur-resort' ? 0 : 2,
         ),
       ],
     ),
@@ -167,6 +256,9 @@ abstract final class HotelCatalog {
     reviews: const [_review, _review2, _review, _review2],
     nearby: _nearby,
     mapPosition: pin,
+    photos: _photos,
+    amenities: _amenities,
+    policies: _policies,
   );
 
   static final hotels = <Hotel>[
