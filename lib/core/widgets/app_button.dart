@@ -29,6 +29,7 @@ class AppButton extends StatelessWidget {
     this.expand = true,
     this.leading,
     this.isLoading = false,
+    this.labelStyle,
   });
 
   const AppButton.secondary({
@@ -39,6 +40,7 @@ class AppButton extends StatelessWidget {
     this.expand = true,
     this.leading,
     this.isLoading = false,
+    this.labelStyle,
   }) : variant = AppButtonVariant.secondary;
 
   final String label;
@@ -48,6 +50,9 @@ class AppButton extends StatelessWidget {
   final bool expand;
   final Widget? leading;
   final bool isLoading;
+
+  /// Overrides the size-derived label style (colour still follows the state).
+  final TextStyle? labelStyle;
 
   double get _height => switch (size) {
     AppButtonSize.large => 52,
@@ -74,9 +79,10 @@ class AppButton extends StatelessWidget {
       style = size == AppButtonSize.large ? AppTextStyles.title1 : AppTextStyles.title2;
     }
 
+    style = labelStyle ?? style;
     final radius = BorderRadius.circular(12.r);
     final child = Container(
-      height: _height.h,
+      height: _height.w,
       width: expand ? double.infinity : null,
       padding: EdgeInsets.symmetric(horizontal: 24.w),
       decoration: BoxDecoration(

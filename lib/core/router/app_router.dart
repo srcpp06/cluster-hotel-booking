@@ -11,6 +11,17 @@ import '../../features/auth/presentation/pages/sign_up_page.dart';
 import '../../features/legal/presentation/pages/legal_page.dart';
 import '../../features/onboarding/presentation/pages/onboarding_page.dart';
 import '../../features/onboarding/presentation/pages/splash_page.dart';
+import '../../features/home/presentation/cubit/home_cubit.dart';
+import '../../features/home/presentation/pages/home_page.dart';
+import '../../features/hotel/presentation/cubit/hotel_list_cubit.dart';
+import '../../features/hotel/presentation/cubit/location_search_cubit.dart';
+import '../../features/hotel/presentation/cubit/search_cubit.dart';
+import '../../features/hotel/presentation/pages/check_in_date_page.dart';
+import '../../features/hotel/presentation/pages/duration_page.dart';
+import '../../features/hotel/presentation/pages/guest_room_page.dart';
+import '../../features/hotel/presentation/pages/hotel_list_page.dart';
+import '../../features/hotel/presentation/pages/hotel_map_page.dart';
+import '../../features/hotel/presentation/pages/location_search_page.dart';
 import '../di/injection.dart';
 import 'routes.dart';
 
@@ -39,13 +50,50 @@ final appRouter = GoRouter(
       path: Routes.privacy,
       builder: (_, _) => const LegalPage(document: LegalDocument.privacy),
     ),
-    GoRoute(path: Routes.home, builder: (_, _) => const _HomePlaceholder()),
+    GoRoute(
+      path: Routes.home,
+      builder: (_, _) => BlocProvider(create: (_) => sl<HomeCubit>()..load(), child: const HomePage()),
+    ),
+
+    // Search
+    GoRoute(
+      path: Routes.searchLocation,
+      builder: (_, _) =>
+          BlocProvider(create: (_) => sl<LocationSearchCubit>()..load(), child: const LocationSearchPage()),
+    ),
+    GoRoute(path: Routes.searchDuration, builder: (_, _) => const DurationPage()),
+    GoRoute(path: Routes.searchGuests, builder: (_, _) => const GuestRoomPage()),
+    GoRoute(path: Routes.searchCheckIn, builder: (_, _) => const CheckInDatePage()),
+
+    // Hotels
+    GoRoute(
+      path: Routes.hotels,
+      builder: (_, _) => BlocProvider(
+        create: (ctx) => sl<HotelListCubit>()..load(ctx.read<SearchCubit>().state),
+        child: const HotelListPage(),
+      ),
+    ),
+    GoRoute(
+      path: Routes.hotelMap,
+      builder: (_, state) => BlocProvider.value(value: state.extra! as HotelListCubit, child: const HotelMapPage()),
+    ),
+    GoRoute(
+      path: Routes.wishlist,
+      builder: (_, _) => BlocProvider(create: (_) => sl<HotelListCubit>()..loadWishlist(), child: const WishlistPage()),
+    ),
+    GoRoute(path: '/hotel/:id', builder: (_, _) => const _ComingSoon('Hotel detail')),
+    GoRoute(path: Routes.myBookings, builder: (_, _) => const _ComingSoon('My booking')),
+    GoRoute(path: '/bookings/:id', builder: (_, _) => const _ComingSoon('Booking detail')),
   ],
 );
 
-class _HomePlaceholder extends StatelessWidget {
-  const _HomePlaceholder();
+class _ComingSoon extends StatelessWidget {
+  const _ComingSoon(this.title);
+  final String title;
 
   @override
-  Widget build(BuildContext context) => const Scaffold(body: Center(child: Text('Home')));
+  Widget build(BuildContext context) => Scaffold(
+    appBar: AppBar(),
+    body: Center(child: Text(title)),
+  );
 }

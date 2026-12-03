@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 
 import 'core/di/injection.dart';
 import 'core/router/app_router.dart';
 import 'core/theme/app_theme.dart';
+import 'features/hotel/presentation/cubit/search_cubit.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -22,11 +24,15 @@ class ClusterApp extends StatelessWidget {
       // Figma frame size.
       designSize: const Size(375, 812),
       minTextAdapt: true,
-      builder: (_, _) => MaterialApp.router(
-        title: 'Cluster',
-        debugShowCheckedModeBanner: false,
-        theme: AppTheme.light,
-        routerConfig: appRouter,
+      builder: (_, _) => BlocProvider.value(
+        // Search criteria live for the whole session (Home, list, checkout).
+        value: sl<SearchCubit>(),
+        child: MaterialApp.router(
+          title: 'Cluster',
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.light,
+          routerConfig: appRouter,
+        ),
       ),
     );
   }

@@ -8,6 +8,10 @@ abstract final class AppAssets {
   static const apple = 'assets/icons/apple.svg';
 
   // Images
+  static const avatar = 'assets/images/avatars/john_doe.jpg';
+  static const homeCover = 'assets/images/rooms/home_cover.jpg';
+  static const map = 'assets/images/misc/map.jpg';
+  static const bookingQr = 'assets/images/misc/booking_qr.png';
   static const onboarding1 = 'assets/images/onboarding/onboarding_1.jpg';
   static const onboarding2 = 'assets/images/onboarding/onboarding_2.jpg';
   static const onboarding3 = 'assets/images/onboarding/onboarding_3.jpg';

@@ -73,7 +73,12 @@ flutter:
   assets:
     - assets/logo/
     - assets/icons/
+    - assets/icons/facilities/
     - assets/images/onboarding/
+    - assets/images/hotels/
+    - assets/images/rooms/
+    - assets/images/avatars/
+    - assets/images/misc/
   #   - images/a_dot_ham.jpeg
 
   # An image asset can refer to one or more resolution-specific "variants", see

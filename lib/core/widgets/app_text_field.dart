@@ -20,6 +20,7 @@ class AppTextField extends StatefulWidget {
     this.errorText,
     this.onChanged,
     this.prefix,
+    this.suffix,
     this.isPassword = false,
     this.keyboardType,
     this.textInputAction,
@@ -41,6 +42,7 @@ class AppTextField extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final ValueChanged<String>? onSubmitted;
   final Widget? prefix;
+  final Widget? suffix;
   final bool isPassword;
   final TextInputType? keyboardType;
   final TextInputAction? textInputAction;
@@ -140,6 +142,7 @@ class _AppTextFieldState extends State<AppTextField> {
                     ),
                   ),
                 ),
+                if (widget.suffix != null) ...[SizedBox(width: 10.w), widget.suffix!],
                 if (widget.isPassword) ...[
                   SizedBox(width: 10.w),
                   GestureDetector(

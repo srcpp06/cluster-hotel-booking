@@ -11,7 +11,15 @@ import 'app_icon.dart';
 
 /// Shows a floating rounded sheet over a blurred, dimmed backdrop,
 /// matching the modal style used throughout the kit.
-Future<T?> showAppBottomSheet<T>(BuildContext context, {required WidgetBuilder builder, bool isDismissible = true}) {
+///
+/// With [plain] the [builder] gets the bare rounded card (no handle/padding)
+/// and the sheet floats with 24px margins — the "Filter & Sort" / "Booking" style.
+Future<T?> showAppBottomSheet<T>(
+  BuildContext context, {
+  required WidgetBuilder builder,
+  bool isDismissible = true,
+  bool plain = false,
+}) {
   return showModalBottomSheet<T>(
     context: context,
     isScrollControlled: true,
@@ -34,8 +42,17 @@ Future<T?> showAppBottomSheet<T>(BuildContext context, {required WidgetBuilder b
         Align(
           alignment: Alignment.bottomCenter,
           child: Padding(
-            padding: EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.w + MediaQuery.viewInsetsOf(ctx).bottom),
-            child: AppSheetSurface(child: builder(ctx)),
+            padding: plain
+                ? EdgeInsets.fromLTRB(24.w, 0, 24.w, 24.w + MediaQuery.viewInsetsOf(ctx).bottom)
+                : EdgeInsets.fromLTRB(16.w, 0, 16.w, 16.w + MediaQuery.viewInsetsOf(ctx).bottom),
+            child: plain
+                ? Material(
+                    color: AppColors.greyscale0,
+                    borderRadius: BorderRadius.circular(16.r),
+                    clipBehavior: Clip.antiAlias,
+                    child: builder(ctx),
+                  )
+                : AppSheetSurface(child: builder(ctx)),
           ),
         ),
       ],

@@ -8,14 +8,28 @@ import '../../features/auth/domain/usecases/auth_usecases.dart';
 import '../../features/auth/presentation/cubit/forgot_password_cubit.dart';
 import '../../features/auth/presentation/cubit/login_cubit.dart';
 import '../../features/auth/presentation/cubit/sign_up_cubit.dart';
+import '../../features/booking/data/datasources/booking_local_data_source.dart';
+import '../../features/booking/data/repositories/booking_repository_impl.dart';
+import '../../features/booking/domain/repositories/booking_repository.dart';
+import '../../features/home/presentation/cubit/home_cubit.dart';
+import '../../features/hotel/data/datasources/hotel_local_data_source.dart';
+import '../../features/hotel/data/repositories/hotel_repository_impl.dart';
+import '../../features/hotel/domain/repositories/hotel_repository.dart';
+import '../../features/hotel/domain/usecases/hotel_usecases.dart';
+import '../../features/hotel/presentation/cubit/hotel_list_cubit.dart';
+import '../../features/hotel/presentation/cubit/location_search_cubit.dart';
+import '../../features/hotel/presentation/cubit/search_cubit.dart';
 import '../../features/onboarding/data/repositories/onboarding_repository_impl.dart';
 import '../../features/onboarding/domain/repositories/onboarding_repository.dart';
+import '../utils/clock.dart';
 
 final sl = GetIt.instance;
 
-Future<void> configureDependencies() async {
+Future<void> configureDependencies({Clock clock = const Clock()}) async {
   final prefs = await SharedPreferences.getInstance();
-  sl.registerSingleton<SharedPreferences>(prefs);
+  sl
+    ..registerSingleton<SharedPreferences>(prefs)
+    ..registerSingleton<Clock>(clock);
 
   // Onboarding
   sl.registerLazySingleton<OnboardingRepository>(() => OnboardingRepositoryImpl(sl()));
@@ -36,4 +50,23 @@ Future<void> configureDependencies() async {
     ..registerFactory(() => LoginCubit(sl()))
     ..registerFactory(() => ForgotPasswordCubit(sl(), sl()))
     ..registerFactory(() => SignUpCubit(sl(), sl(), sl()));
+
+  // Hotels & search
+  sl
+    ..registerLazySingleton(() => HotelLocalDataSource(sl(), sl()))
+    ..registerLazySingleton<HotelRepository>(() => HotelRepositoryImpl(sl()))
+    ..registerLazySingleton(() => SearchHotels(sl()))
+    ..registerLazySingleton(() => GetHotel(sl()))
+    ..registerLazySingleton(() => ToggleWishlist(sl()))
+    ..registerLazySingleton(() => SearchCubit(sl()))
+    ..registerFactory(() => LocationSearchCubit(sl()))
+    ..registerFactory(() => HotelListCubit(sl(), sl(), sl()));
+
+  // Bookings
+  sl
+    ..registerLazySingleton(() => BookingLocalDataSource(sl()))
+    ..registerLazySingleton<BookingRepository>(() => BookingRepositoryImpl(sl()));
+
+  // Home
+  sl.registerFactory(() => HomeCubit(sl(), sl(), sl()));
 }

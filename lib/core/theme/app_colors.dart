@@ -46,5 +46,17 @@ abstract final class AppColors {
   static const warning100 = Color(0xFFBA890D);
 
   /// Dimmed backdrop used behind bottom sheets / dialogs.
+  // Accent ("only N rooms left", map pins, Sundays, sold out)
+  static const accent = Color(0xFFC45E45);
+  static const accentLight = Color(0xFFFFF0EC);
+  static const accentPale = Color(0xFFFFC6B8);
+  static const star = Color(0xFFF0B726);
+  static const badge = Color(0xFFFF0000);
+  static const shimmerBase = Color(0xFFE5E8F1);
+  static const shimmerHighlight = Color(0xFFF8F9FD);
+  static const skeletonCover = Color(0xFFE7EAF2);
+
+  static const info = Color(0xFF4285F4);
+
   static const barrier = Color(0x66000000);
 }

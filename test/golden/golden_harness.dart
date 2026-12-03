@@ -2,6 +2,9 @@ import 'dart:convert';
 
 import 'package:cluster_hotel_booking_app/core/di/injection.dart';
 import 'package:cluster_hotel_booking_app/core/theme/app_theme.dart';
+import 'package:cluster_hotel_booking_app/core/utils/clock.dart';
+import 'package:cluster_hotel_booking_app/features/hotel/presentation/cubit/search_cubit.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -20,10 +23,13 @@ Future<void> loadAppFonts() async {
   }
 }
 
-Future<void> setUpGoldenEnv() async {
-  SharedPreferences.setMockInitialValues({});
+/// "Today" in the Figma mocks (check-in defaults to Sat, 10 Oct 2025).
+final figmaToday = DateTime(2025, 10, 9, 9);
+
+Future<void> setUpGoldenEnv({Map<String, Object> prefs = const {}}) async {
+  SharedPreferences.setMockInitialValues(prefs);
   await sl.reset();
-  await configureDependencies();
+  await configureDependencies(clock: FixedClock(figmaToday));
   await loadAppFonts();
 }
 
@@ -36,7 +42,10 @@ Future<void> pumpScreen(WidgetTester tester, Widget child, {double height = 812}
   await tester.pumpWidget(
     ScreenUtilInit(
       designSize: const Size(375, 812),
-      builder: (_, _) => MaterialApp(debugShowCheckedModeBanner: false, theme: AppTheme.light, home: child),
+      builder: (_, _) => BlocProvider.value(
+        value: sl<SearchCubit>(),
+        child: MaterialApp(debugShowCheckedModeBanner: false, theme: AppTheme.light, home: child),
+      ),
     ),
   );
   await tester.pumpAndSettle();
