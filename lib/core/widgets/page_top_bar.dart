@@ -22,13 +22,17 @@ class PageTopBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 56.w,
+      constraints: BoxConstraints(minHeight: 56.w),
       padding: EdgeInsets.all(8.w),
       decoration: BoxDecoration(
         color: AppColors.greyscale0,
         borderRadius: BorderRadius.circular(16.r),
-        border: Border.all(color: AppColors.greyscale30, width: .5),
         boxShadow: AppShadows.small,
+      ),
+      // Figma strokes sit inside the 56px box.
+      foregroundDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(16.r),
+        border: Border.all(color: AppColors.greyscale30, width: .5),
       ),
       child: Row(
         children: [
@@ -36,6 +40,7 @@ class PageTopBar extends StatelessWidget {
           SizedBox(width: 8.w),
           Expanded(
             child: Column(
+              mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.center,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [

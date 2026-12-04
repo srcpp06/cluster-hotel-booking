@@ -116,7 +116,7 @@ class _Row extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 67.w,
+      constraints: BoxConstraints(minHeight: 67.w),
       padding: EdgeInsets.symmetric(horizontal: 16.w),
       decoration: BoxDecoration(
         color: AppColors.greyscale0,

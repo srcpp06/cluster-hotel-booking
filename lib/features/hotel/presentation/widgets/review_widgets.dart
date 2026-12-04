@@ -146,17 +146,22 @@ class ReviewsSection extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final list = SizedBox(
-      height: 246.w,
-      child: ListView.separated(
-        scrollDirection: Axis.horizontal,
-        physics: locked ? const NeverScrollableScrollPhysics() : null,
-        clipBehavior: Clip.none,
-        itemCount: reviews.length,
-        separatorBuilder: (_, _) => SizedBox(width: 16.w),
-        itemBuilder: (_, i) => SizedBox(
-          width: 280.w,
-          child: ReviewCard(review: reviews[i]),
+    // Sized by the tallest card, so wrapped text never overflows a fixed box.
+    final list = SingleChildScrollView(
+      scrollDirection: Axis.horizontal,
+      physics: locked ? const NeverScrollableScrollPhysics() : null,
+      child: IntrinsicHeight(
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            for (final (i, r) in reviews.indexed) ...[
+              if (i > 0) SizedBox(width: 16.w),
+              SizedBox(
+                width: 280.w,
+                child: ReviewCard(review: r),
+              ),
+            ],
+          ],
         ),
       ),
     );
@@ -220,7 +225,7 @@ class LoginBenefitCard extends StatelessWidget {
         borderRadius: BorderRadius.circular(12.r),
         onTap: onLogin,
         child: Container(
-          height: 48.w,
+          constraints: BoxConstraints(minHeight: 48.w),
           padding: EdgeInsets.symmetric(horizontal: 16.w),
           alignment: Alignment.center,
           child: Text('Log In', style: AppTextStyles.label.copyWith(color: AppColors.greyscale0)),

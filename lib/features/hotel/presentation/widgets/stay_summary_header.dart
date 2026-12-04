@@ -30,49 +30,47 @@ class StaySummaryHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final grey = AppTextStyles.paragraph1.copyWith(color: AppColors.greyscale75);
-    return SizedBox(
-      height: 97.w,
-      child: Stack(
-        children: [
-          Positioned(
-            top: 36.w,
-            left: 0,
-            right: 0,
-            height: 61.w,
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onTap: onEdit,
-              child: Container(
-                padding: EdgeInsets.fromLTRB(16.w, 28.w, 16.w, 12.w),
-                decoration: BoxDecoration(
-                  color: AppColors.greyscale5,
-                  border: Border.all(color: AppColors.greyscale30, width: .5),
-                  borderRadius: BorderRadius.vertical(bottom: Radius.circular(16.r)),
-                ),
-                child: Row(
-                  children: [
-                    Expanded(child: Text(Fmt.date(query.checkIn), style: AppTextStyles.title2)),
-                    SizedBox(width: 4.w),
-                    Text(Fmt.nights(query.nights), style: grey),
-                    SizedBox(width: 4.w),
-                    Text('•', style: grey),
-                    SizedBox(width: 4.w),
-                    Text(Fmt.rooms(query.rooms), style: grey),
-                    SizedBox(width: 4.w),
-                    const AppIcon(AppIcons.chevronRight, size: 20),
-                  ],
-                ),
+    return Stack(
+      children: [
+        Padding(
+          padding: EdgeInsets.only(top: 36.w),
+          child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
+            onTap: onEdit,
+            child: Container(
+              constraints: BoxConstraints(minHeight: 61.w),
+              padding: EdgeInsets.fromLTRB(16.w, 28.w, 16.w, 12.w),
+              decoration: BoxDecoration(
+                color: AppColors.greyscale5,
+                borderRadius: BorderRadius.vertical(bottom: Radius.circular(16.r)),
+              ),
+              foregroundDecoration: BoxDecoration(
+                border: Border.all(color: AppColors.greyscale30, width: .5),
+                borderRadius: BorderRadius.vertical(bottom: Radius.circular(16.r)),
+              ),
+              child: Row(
+                children: [
+                  Expanded(child: Text(Fmt.date(query.checkIn), style: AppTextStyles.title2)),
+                  SizedBox(width: 4.w),
+                  Text(Fmt.nights(query.nights), style: grey),
+                  SizedBox(width: 4.w),
+                  Text('•', style: grey),
+                  SizedBox(width: 4.w),
+                  Text(Fmt.rooms(query.rooms), style: grey),
+                  SizedBox(width: 4.w),
+                  const AppIcon(AppIcons.chevronRight, size: 20),
+                ],
               ),
             ),
           ),
-          Positioned(
-            top: 0,
-            left: 0,
-            right: 0,
-            child: PageTopBar(title: title, actions: actions, onBack: onBack),
-          ),
-        ],
-      ),
+        ),
+        Positioned(
+          top: 0,
+          left: 0,
+          right: 0,
+          child: PageTopBar(title: title, actions: actions, onBack: onBack),
+        ),
+      ],
     );
   }
 }

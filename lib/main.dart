@@ -32,6 +32,12 @@ class ClusterApp extends StatelessWidget {
           debugShowCheckedModeBanner: false,
           theme: AppTheme.light,
           routerConfig: appRouter,
+          // Honour the system font size, but cap it so layouts stay intact.
+          builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+            // Dark status-bar icons unless a page (onboarding) overrides it.
+            value: SystemUiOverlayStyle.dark.copyWith(statusBarColor: Colors.transparent),
+            child: MediaQuery.withClampedTextScaling(maxScaleFactor: 1.3, child: child!),
+          ),
         ),
       ),
     );

@@ -86,21 +86,28 @@ class _SlideView extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        SizedBox(
-          height: 482.w,
-          width: double.infinity,
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Image.asset(slide.image, fit: BoxFit.cover, alignment: Alignment(slide.imageAlignment ?? 0, 0)),
-              const ColoredBox(color: Color(0x33000000)),
-            ],
+        // 482 in Figma; shrinks on short screens so the copy always fits.
+        Flexible(
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: 482.w),
+            child: SizedBox(
+              height: double.infinity,
+              width: double.infinity,
+              child: Stack(
+                fit: StackFit.expand,
+                children: [
+                  Image.asset(slide.image, fit: BoxFit.cover, alignment: Alignment(slide.imageAlignment ?? 0, 0)),
+                  const ColoredBox(color: Color(0x33000000)),
+                ],
+              ),
+            ),
           ),
         ),
         SizedBox(height: 16.w),
         Padding(
           padding: EdgeInsets.symmetric(horizontal: 24.w),
           child: Column(
+            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               StepProgress(count: total, completed: index + 1),

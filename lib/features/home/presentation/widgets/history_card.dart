@@ -41,7 +41,12 @@ class HistoryCard extends StatelessWidget {
                 children: [
                   Text(hotel.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: AppTextStyles.title1),
                   SizedBox(height: 4.w),
-                  Text(hotel.location, style: AppTextStyles.paragraph1.copyWith(color: AppColors.greyscale75)),
+                  Text(
+                    hotel.location,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyles.paragraph1.copyWith(color: AppColors.greyscale75),
+                  ),
                 ],
               ),
             ),

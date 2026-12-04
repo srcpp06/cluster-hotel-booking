@@ -23,7 +23,7 @@ class TopBar extends StatelessWidget {
     return Padding(
       padding: EdgeInsets.fromLTRB(24.w, 0, 24.w, 0),
       child: Container(
-        height: 56.w,
+        constraints: BoxConstraints(minHeight: 56.w),
         padding: EdgeInsets.symmetric(horizontal: 16.w),
         decoration: BoxDecoration(
           color: AppColors.greyscale0,

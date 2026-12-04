@@ -101,10 +101,17 @@ class AppButton extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (leading != null) ...[leading!, SizedBox(width: 8.w)],
-                Text(
-                  label,
-                  style: style.copyWith(color: fg),
-                  textAlign: TextAlign.center,
+                // Shrinks instead of overflowing on narrow screens / large text.
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      style: style.copyWith(color: fg),
+                      textAlign: TextAlign.center,
+                    ),
+                  ),
                 ),
               ],
             ),

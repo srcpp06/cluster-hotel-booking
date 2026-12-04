@@ -87,7 +87,7 @@ class _Field extends StatelessWidget {
       behavior: HitTestBehavior.opaque,
       onTap: onTap,
       child: Container(
-        height: 48.w,
+        constraints: BoxConstraints(minHeight: 48.w),
         padding: EdgeInsets.symmetric(horizontal: 12.w),
         decoration: BoxDecoration(
           color: AppColors.greyscale5,

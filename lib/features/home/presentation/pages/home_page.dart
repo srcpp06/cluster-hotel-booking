@@ -16,6 +16,7 @@ import '../../../hotel/presentation/widgets/search_form.dart';
 import '../../../../core/theme/app_shadows.dart';
 import '../cubit/home_cubit.dart';
 import '../widgets/history_card.dart';
+import '../../../../core/utils/text_scale.dart';
 import '../widgets/home_skeleton.dart';
 import '../widgets/home_top_bar.dart';
 
@@ -62,7 +63,8 @@ class _Content extends StatelessWidget {
             ),
             SizedBox(height: 16.w),
             SizedBox(
-              height: 92.w,
+              // 60px image; the two text lines (49px) outgrow it at large font sizes.
+              height: 92.w + (context.textExtra(49) - 11.w).clamp(0, double.infinity),
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 padding: EdgeInsets.symmetric(horizontal: 24.w),
@@ -107,76 +109,72 @@ class _Hero extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return SizedBox(
-      height: 471.w,
-      child: Stack(
-        children: [
-          Positioned(
-            top: 51.w,
-            left: 0,
-            right: 0,
-            height: 260.w,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                Image.asset(AppAssets.homeCover, fit: BoxFit.cover),
-                ColoredBox(color: Colors.black.withValues(alpha: .1)),
-                Positioned(
-                  left: 24.w,
-                  top: 55.w,
-                  right: 24.w,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        'Explore and find\nextraordinary place',
-                        style: AppTextStyles.headline3.copyWith(color: AppColors.greyscale0),
-                      ),
-                      SizedBox(height: 12.w),
-                      Text(
-                        'Book, stay and explore!',
-                        style: AppTextStyles.paragraph1.copyWith(color: AppColors.greyscale0),
-                      ),
-                    ],
-                  ),
+    // The search card (top 231) sizes the hero, so it grows with the text.
+    return Stack(
+      children: [
+        Positioned(
+          top: 51.w,
+          left: 0,
+          right: 0,
+          height: 260.w,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Image.asset(AppAssets.homeCover, fit: BoxFit.cover),
+              ColoredBox(color: Colors.black.withValues(alpha: .1)),
+              Positioned(
+                left: 24.w,
+                top: 55.w,
+                right: 24.w,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      'Explore and find\nextraordinary place',
+                      style: AppTextStyles.headline3.copyWith(color: AppColors.greyscale0),
+                    ),
+                    SizedBox(height: 12.w),
+                    Text(
+                      'Book, stay and explore!',
+                      style: AppTextStyles.paragraph1.copyWith(color: AppColors.greyscale0),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ),
-          Positioned(
-            top: 0,
-            left: 24.w,
-            right: 24.w,
-            child: HomeTopBar(
-              user: state.user,
-              onLogin: () => context.go(Routes.login),
-              onWishlist: () => go(Routes.wishlist),
-              onNotifications: () => AppToast.show(context, 'No new notifications'),
-            ),
-          ),
-          Positioned(
-            top: 231.w,
-            left: 24.w,
-            right: 24.w,
-            child: Container(
-              padding: EdgeInsets.all(16.w),
-              decoration: BoxDecoration(
-                color: AppColors.greyscale0,
-                borderRadius: BorderRadius.circular(16.r),
-                boxShadow: AppShadows.medium,
               ),
-              child: SearchForm(
-                query: query,
-                onLocation: () => go(Routes.searchLocation),
-                onDate: () => go(Routes.searchCheckIn),
-                onNights: () => go(Routes.searchDuration),
-                onGuests: () => go(Routes.searchGuests),
-                onSearch: () => go(Routes.hotels),
-              ),
+            ],
+          ),
+        ),
+        Positioned(
+          top: 0,
+          left: 24.w,
+          right: 24.w,
+          child: HomeTopBar(
+            user: state.user,
+            onLogin: () => context.go(Routes.login),
+            onWishlist: () => go(Routes.wishlist),
+            onNotifications: () => AppToast.show(context, 'No new notifications'),
+          ),
+        ),
+        Padding(
+          padding: EdgeInsets.fromLTRB(24.w, 231.w, 24.w, 0),
+          child: Container(
+            padding: EdgeInsets.all(16.w),
+            decoration: BoxDecoration(
+              color: AppColors.greyscale0,
+              borderRadius: BorderRadius.circular(16.r),
+              boxShadow: AppShadows.medium,
+            ),
+            child: SearchForm(
+              query: query,
+              onLocation: () => go(Routes.searchLocation),
+              onDate: () => go(Routes.searchCheckIn),
+              onNights: () => go(Routes.searchDuration),
+              onGuests: () => go(Routes.searchGuests),
+              onSearch: () => go(Routes.hotels),
             ),
           ),
-        ],
-      ),
+        ),
+      ],
     );
   }
 }

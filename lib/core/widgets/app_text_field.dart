@@ -103,7 +103,7 @@ class _AppTextFieldState extends State<AppTextField> {
           onTap: widget.readOnly ? widget.onTap : _focus.requestFocus,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 150),
-            height: 48.w,
+            constraints: BoxConstraints(minHeight: 48.w),
             padding: EdgeInsets.symmetric(horizontal: 12.w),
             decoration: BoxDecoration(
               color: AppColors.greyscale5,
