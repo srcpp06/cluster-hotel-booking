@@ -1,442 +1,263 @@
-import 'dart:ui';
+import 'package:cluster_hotel_booking_app/cores/router/app_routes.dart';
 import 'package:cluster_hotel_booking_app/cores/theme/app_theme.dart';
 import 'package:cluster_hotel_booking_app/cores/validators/app_validators.dart';
-import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/login_from_bloc/login_from_bloc.dart';
-import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/login_from_bloc/login_from_event.dart';
-import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/login_from_bloc/login_from_state.dart';
-import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/obsure_text_bloc/obsure_text_bloc.dart';
-import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/obsure_text_bloc/obsure_text_event.dart';
-import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/obsure_text_bloc/obsure_text_state.dart';
-import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/tabbar_bloc/bloc.dart';
-import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/tabbar_bloc/tabbar_event.dart';
-import 'package:cluster_hotel_booking_app/features/auth/presentation/bloc/tabbar_bloc/tabbar_state.dart';
-import 'package:cluster_hotel_booking_app/cores/enums/tabbar_enum.dart';
-import 'package:cluster_hotel_booking_app/features/auth/presentation/widgets/custom_country_selector_navigator.dart';
-import 'package:cluster_hotel_booking_app/features/auth/presentation/widgets/input_widget.dart';
+import 'package:cluster_hotel_booking_app/cores/widgets/app_buttons.dart';
+import 'package:cluster_hotel_booking_app/cores/widgets/app_header.dart';
+import 'package:cluster_hotel_booking_app/cores/widgets/app_phone_field.dart';
+import 'package:cluster_hotel_booking_app/cores/widgets/app_text_field.dart';
+import 'package:cluster_hotel_booking_app/cores/widgets/segmented_tabs.dart';
+import 'package:cluster_hotel_booking_app/cores/widgets/status_sheet.dart';
+import 'package:cluster_hotel_booking_app/features/auth/domain/entities/app_user.dart';
+import 'package:cluster_hotel_booking_app/features/auth/domain/repositories/auth_repository.dart';
+import 'package:cluster_hotel_booking_app/features/auth/presentation/cubit/auth_cubit.dart';
+import 'package:cluster_hotel_booking_app/features/auth/presentation/screens/otp_screen.dart';
 import 'package:cluster_hotel_booking_app/features/auth/presentation/widgets/social_login_button.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:gap/gap.dart';
 import 'package:phone_form_field/phone_form_field.dart';
-import 'package:svg_flutter/svg_flutter.dart';
 
 class SignInScreen extends StatefulWidget {
-  const SignInScreen({super.key});
+  /// true bo'lsa login'dan keyin oldingi sahifaga qaytadi
+  /// (masalan, mehmon xona tanlaganda login talab qilinganda).
+  final bool redirectBack;
+
+  const SignInScreen({super.key, this.redirectBack = false});
 
   @override
   State<SignInScreen> createState() => _SignInScreenState();
 }
 
 class _SignInScreenState extends State<SignInScreen> {
-  late TextEditingController emailController;
-  late TextEditingController passwordController;
-  final emailKey = GlobalKey<FormFieldState>();
-  final phoneKey = GlobalKey<FormFieldState>();
-  final passwordKey = GlobalKey<FormFieldState>();
+  final _formKey = GlobalKey<FormState>();
+  final _email = TextEditingController();
+  final _password = TextEditingController();
+  final _phone = PhoneController();
+  int _tab = 0;
+  bool _loading = false;
+
   @override
   void initState() {
     super.initState();
-    emailController = TextEditingController();
-    passwordController = TextEditingController();
+    _email.addListener(_refresh);
+    _password.addListener(_refresh);
+    _phone.addListener(_refresh);
   }
+
+  void _refresh() => setState(() {});
 
   @override
   void dispose() {
+    _email.dispose();
+    _password.dispose();
+    _phone.dispose();
     super.dispose();
-    emailController.dispose();
-    passwordController.dispose();
+  }
+
+  bool get _isValid {
+    final idOk = _tab == 0
+        ? AppValidators.email(_email.text) == null
+        : AppPhoneField.isValid(_phone.value);
+    return idOk && AppValidators.password(_password.text) == null;
+  }
+
+  String get _identifier =>
+      _tab == 0 ? _email.text.trim() : _phone.value.international;
+
+  /// Login yakunlanganda: sessiyani saqlash va kerakli sahifaga o'tish.
+  Future<void> _complete(BuildContext ctx, AppUser user) async {
+    await ctx.read<AuthCubit>().login(user);
+    if (!ctx.mounted) return;
+    if (widget.redirectBack) {
+      Navigator.popUntil(
+        ctx,
+        (r) =>
+            r.settings.name != AppRoutes.otp &&
+            r.settings.name != AppRoutes.signIn &&
+            r.settings.name != AppRoutes.signUp &&
+            r.settings.name != AppRoutes.registered,
+      );
+    } else {
+      Navigator.pushNamedAndRemoveUntil(ctx, AppRoutes.home, (_) => false);
+    }
+    showAppSnack(ctx, 'Welcome, ${user.firstName}!');
+  }
+
+  Future<void> _login() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _loading = true);
+    try {
+      final user = await context.read<AuthRepository>().checkCredentials(
+        _identifier,
+        _password.text,
+      );
+      if (!mounted) return;
+      Navigator.pushNamed(
+        context,
+        AppRoutes.otp,
+        arguments: OtpArgs(
+          title: 'Log In',
+          destination: _identifier,
+          onVerified: (ctx) => _complete(ctx, user),
+        ),
+      );
+    } on AuthException catch (e) {
+      if (mounted) showAppSnack(context, e.message, error: true);
+    } finally {
+      if (mounted) setState(() => _loading = false);
+    }
+  }
+
+  /// Ijtimoiy tarmoq orqali kirish demo'da demo akkauntga kiradi.
+  Future<void> _social(String provider) async {
+    setState(() => _loading = true);
+    final user = await context.read<AuthRepository>().checkCredentials(
+      'johndoe@gmail.com',
+      '123456',
+    );
+    if (!mounted) return;
+    setState(() => _loading = false);
+    await _complete(context, user);
+  }
+
+  void _close() {
+    if (Navigator.canPop(context)) {
+      Navigator.pop(context);
+    } else {
+      Navigator.pushReplacementNamed(context, AppRoutes.home);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    final colors = context.appColors;
     return Scaffold(
-      backgroundColor: context.appColors.greyscale0,
       body: SafeArea(
-        child: Padding(
-          padding: EdgeInsetsGeometry.symmetric(horizontal: 24.w),
-          child: CustomScrollView(
-            slivers: [
-              SliverGap(24.h),
-              SliverToBoxAdapter(
-                child: Row(
-                  children: [
-                    SvgPicture.asset(
-                      'assets/logo/app_logo.svg',
-                      width: 32.r,
-                      height: 32.r,
-                    ),
-                    Gap(6.w),
-                    Text(
-                      'Cluster',
-                      style: context.textStyles.headline4.copyWith(
-                        color: context.appColors.greyscale100,
-                      ),
-                    ),
-                    Spacer(),
-                    ElevatedButton(
-                      onPressed: () {},
-                      style: ElevatedButton.styleFrom(
-                        backgroundColor: context.appColors.greyscale0,
-                        shadowColor: context.appColors.greyscale100,
-                        padding: EdgeInsets.zero,
-                        minimumSize: Size(40.r, 40.r),
-                        shape: RoundedRectangleBorder(
-                          borderRadius: BorderRadius.circular(12.r),
-                        ),
-                      ),
-                      child: Icon(
-                        Icons.close,
-                        size: 20.r,
-                        color: context.appColors.greyscale100,
-                      ),
-                    ),
-                  ],
+        child: Form(
+          key: _formKey,
+          child: ListView(
+            padding: EdgeInsets.symmetric(horizontal: 24.w),
+            children: [
+              Gap(24.h),
+              BrandHeader(onClose: _close),
+              Gap(16.h),
+              Text(
+                'Log In',
+                style: context.textStyles.headline3.copyWith(
+                  color: colors.greyscale100,
                 ),
               ),
-              SliverGap(16.h),
-              SliverToBoxAdapter(
-                child: Text(
-                  'Log In',
-                  style: context.textStyles.headline3.copyWith(
-                    color: context.appColors.greyscale100,
+              Gap(16.h),
+              SegmentedTabs(
+                items: const ['Email', 'Phone'],
+                selectedIndex: _tab,
+                onChanged: (i) => setState(() => _tab = i),
+              ),
+              Gap(16.h),
+              if (_tab == 0)
+                AppTextField(
+                  label: 'Email',
+                  hintText: 'Input your email',
+                  controller: _email,
+                  keyboardType: TextInputType.emailAddress,
+                  validator: AppValidators.email,
+                )
+              else
+                AppPhoneField(label: 'Phone', controller: _phone),
+              Gap(16.h),
+              AppTextField(
+                label: 'Password',
+                labelTrailing: GestureDetector(
+                  onTap: () =>
+                      Navigator.pushNamed(context, AppRoutes.forgotPassword),
+                  child: Text(
+                    'Forgot Password?',
+                    style: context.textStyles.title2.copyWith(
+                      color: colors.greyscale100,
+                    ),
                   ),
                 ),
+                hintText: 'Input your password',
+                controller: _password,
+                isPassword: true,
+                textInputAction: TextInputAction.done,
+                validator: AppValidators.password,
               ),
-              SliverGap(16.h),
-              SliverToBoxAdapter(
-                child: Container(
-                  width: double.infinity,
-                  height: 49.h,
-                  decoration: BoxDecoration(
-                    color: context.appColors.greyscale15,
-                    borderRadius: BorderRadius.circular(100.r),
+              Gap(16.h),
+              AppButton(
+                text: 'Log In',
+                isLoading: _loading,
+                onPressed: _isValid ? _login : null,
+              ),
+              Gap(8.h),
+              Text(
+                'Demo: johndoe@gmail.com / 123456',
+                textAlign: TextAlign.center,
+                style: context.textStyles.paragraph2.copyWith(
+                  color: colors.greyscale75,
+                ),
+              ),
+              Gap(16.h),
+              const OrDivider('or'),
+              Gap(16.h),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  SocialLoginButton(
+                    imageUrl: 'assets/icons/google.svg',
+                    onPressed: () => _social('Google'),
                   ),
-                  padding: EdgeInsets.all(6.r),
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child:
-                            BlocSelector<TabbarBloc, TabbarState, SelectedItem>(
-                              builder: (context, state) => GestureDetector(
-                                onTap: () {
-                                  context.read<TabbarBloc>().add(
-                                    SelectedIndexEvent(
-                                      selectedItem: SelectedItem.item1,
-                                    ),
-                                  );
-                                  context.read<LoginFromBloc>().add(
-                                    OnChangedEmailEvent(
-                                      value: emailController.text.isNotEmpty
-                                          ? emailKey.currentState!.validate()
-                                          : false,
-                                    ),
-                                  );
-                                },
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(100.r),
-                                    color: state == SelectedItem.item1
-                                        ? context.appColors.greyscale0
-                                        : Colors.transparent,
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: Text(
-                                    'Email',
-                                    style: context.textStyles.title2.copyWith(
-                                      color: state == SelectedItem.item1
-                                          ? context.appColors.greyscale100
-                                          : context.appColors.greyscale75,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              selector: (state) => state.selectedItem,
-                            ),
-                      ),
-                      Gap(6.w),
-                      Expanded(
-                        child:
-                            BlocSelector<TabbarBloc, TabbarState, SelectedItem>(
-                              builder: (context, state) => GestureDetector(
-                                onTap: () {
-                                  context.read<TabbarBloc>().add(
-                                    SelectedIndexEvent(
-                                      selectedItem: SelectedItem.item2,
-                                    ),
-                                  );
-                                  context.read<LoginFromBloc>().add(
-                                    OnChangedEmailEvent(
-                                      value: emailController.text.isNotEmpty
-                                          ? emailKey.currentState!.validate()
-                                          : false,
-                                    ),
-                                  );
-                                },
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(100.r),
-                                    color: state == SelectedItem.item2
-                                        ? context.appColors.greyscale0
-                                        : Colors.transparent,
-                                  ),
-                                  alignment: Alignment.center,
-                                  child: Text(
-                                    'Phone',
-                                    style: context.textStyles.title2.copyWith(
-                                      color: state == SelectedItem.item2
-                                          ? context.appColors.greyscale100
-                                          : context.appColors.greyscale75,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              selector: (state) => state.selectedItem,
-                            ),
-                      ),
-                    ],
+                  SocialLoginButton(
+                    imageUrl: 'assets/icons/facebook.svg',
+                    onPressed: () => _social('Facebook'),
                   ),
-                ),
-              ),
-              SliverGap(16.h),
-              SliverToBoxAdapter(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: .start,
-                  children: [
-                    BlocSelector<TabbarBloc, TabbarState, SelectedItem>(
-                      selector: (state) => state.selectedItem,
-                      builder: (context, state) => Text(
-                        state == SelectedItem.item1 ? 'Email' : 'Phone',
-                        style: context.textStyles.paragraph1.copyWith(
-                          color: context.appColors.greyscale100,
-                        ),
-                      ),
-                    ),
-                    Gap(6.h),
-                    BlocBuilder<TabbarBloc, TabbarState>(
-                      buildWhen: (previous, current) =>
-                          previous.selectedItem != current.selectedItem,
-                      builder: (context, state) =>
-                          state.selectedItem == SelectedItem.item1
-                          ? InputWidget(
-                            OnPressed: () {
-                                context.read<ObsureTextBloc>().add(
-                                  ObsureStateEvent1(),
-                                );
-                              },
-                              fieldKey: emailKey,
-                              controller: emailController,
-                              validator: AppValidators.email,
-                              onChanged: (value) {
-                                context.read<LoginFromBloc>().add(
-                                  OnChangedEmailEvent(
-                                    value: emailKey.currentState!.validate(),
-                                  ),
-                                );
-                              },
-                              hintText: 'Input your email',
-                            )
-                          : PhoneFormField(
-                              key: phoneKey,
-                              onChanged: (value) {
-                                context.read<LoginFromBloc>().add(
-                                  OnChangedEmailEvent(
-                                    value: phoneKey.currentState!.validate(),
-                                  ),
-                                );
-                              },
-                              validator: PhoneValidator.compose([
-                                PhoneValidator.required(context),
-                                PhoneValidator.validMobile(context),
-                              ]),
-
-                              countryButtonStyle: CountryButtonStyle(
-                                flagSize: 24.r,
-                                dropdownIconColor:
-                                    context.appColors.greyscale75,
-                                textStyle: context.textStyles.paragraph1
-                                    .copyWith(
-                                      color: context.appColors.greyscale100,
-                                    ),
-                              ),
-                              countrySelectorNavigator:
-                                  CustomCountrySelectorNavigator(
-                                    searchAutofocus: true,
-                                  ),
-                              style: context.textStyles.paragraph1.copyWith(
-                                color: context.appColors.greyscale100,
-                              ),
-                              decoration: InputDecoration(
-                                hintText: 'Input your phone',
-                              ),
-                            ),
-                    ),
-                  ],
-                ),
-              ),
-              SliverGap(16.h),
-              SliverToBoxAdapter(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  crossAxisAlignment: .start,
-                  children: [
-                    Row(
-                      mainAxisAlignment: .spaceBetween,
-                      children: [
-                        Text(
-                          'Password',
-                          style: context.textStyles.paragraph1.copyWith(
-                            color: context.appColors.greyscale100,
-                          ),
-                        ),
-                        GestureDetector(
-                          onTap: () {},
-                          child: Text(
-                            'Forgot Password?',
-                            style: context.textStyles.title2,
-                          ),
-                        ),
-                      ],
-                    ),
-                    Gap(6.h),
-                    BlocSelector<ObsureTextBloc, ObsureTextState, bool>(
-                      builder: (context, state) => InputWidget(
-                        OnPressed: () {
-                          context.read<ObsureTextBloc>().add(ObsureStateEvent1());
-                        },
-                        fieldKey: passwordKey,
-                        state: state,
-                        controller: passwordController,
-                        validator: AppValidators.password,
-                        onChanged: (value) {
-                          context.read<LoginFromBloc>().add(
-                            OnChangedPasswordEvent(
-                              value: passwordKey.currentState!.validate(),
-                            ),
-                          );
-                        },
-                        hintText: 'Input your password',
-                        isPasswordField: true,
-                      ),
-                      selector: (state) {
-                        if (state is ObsureTextState1) state.obsureText;
-                        return true;
-                      },
-                    ),
-                  ],
-                ),
-              ),
-              SliverGap(16.h),
-              SliverToBoxAdapter(
-                child: BlocSelector<LoginFromBloc, LoginFromState, bool>(
-                  builder: (context, state) => ElevatedButton(
-                    onPressed: state ? () {} : null,
-                    style: ElevatedButton.styleFrom(
-                      disabledBackgroundColor: context.appColors.greyscale50,
-                      disabledForegroundColor: context.appColors.greyscale75,
-                      backgroundColor: context.appColors.primary65,
-                      foregroundColor: context.appColors.greyscale0,
-                    ),
-                    child: Text('Log In', style: context.textStyles.title1),
+                  SocialLoginButton(
+                    imageUrl: 'assets/icons/apple.svg',
+                    onPressed: () => _social('Apple'),
                   ),
-                  selector: (state) => state.isButtonEnabled,
-                ),
+                ],
               ),
-              SliverGap(16.h),
-              SliverToBoxAdapter(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Divider(
-                        height: 1,
-                        color: context.appColors.greyscale30,
-                        endIndent: 12.w,
-                      ),
-                    ),
-                    Text(
-                      'or',
-                      style: context.textStyles.paragraph1.copyWith(
-                        color: context.appColors.greyscale400,
-                      ),
-                    ),
-                    Expanded(
-                      child: Divider(
-                        height: 1,
-                        color: context.appColors.greyscale30,
-                        indent: 12.w,
-                      ),
-                    ),
-                  ],
-                ),
+              Gap(16.h),
+              const OrDivider('No have account?'),
+              Gap(16.h),
+              AppButton.outline(
+                text: 'Sign Up',
+                onPressed: () => Navigator.pushNamed(context, AppRoutes.signUp),
               ),
-              SliverGap(16.h),
-              SliverToBoxAdapter(
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    SocialLoginButton(
-                      imageUrl: 'assets/icons/google.svg',
-                      onPressed: () {},
-                    ),
-                    SocialLoginButton(
-                      imageUrl: 'assets/icons/facebook.svg',
-                      onPressed: () {},
-                    ),
-                    SocialLoginButton(
-                      imageUrl: 'assets/icons/apple.svg',
-                      onPressed: () {},
-                    ),
-                  ],
-                ),
-              ),
-              SliverGap(16.h),
-              SliverToBoxAdapter(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Divider(
-                        height: 1,
-                        color: context.appColors.greyscale30,
-                        endIndent: 12.w,
-                      ),
-                    ),
-                    Text(
-                      'No have account?',
-                      style: context.textStyles.paragraph1.copyWith(
-                        color: context.appColors.greyscale400,
-                      ),
-                    ),
-                    Expanded(
-                      child: Divider(
-                        height: 1,
-                        color: context.appColors.greyscale30,
-                        indent: 12.w,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-              SliverGap(16.h),
-              SliverToBoxAdapter(
-                child: ElevatedButton(
-                  onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: context.appColors.greyscale0,
-                    foregroundColor: context.appColors.greyscale100,
-                    shadowColor: Colors.transparent,
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadiusGeometry.circular(12.r),
-                      side: BorderSide(color: context.appColors.greyscale30),
-                    ),
-                  ),
-                  child: Text('Sign Up', style: context.textStyles.title1),
-                ),
-              ),
+              Gap(24.h),
             ],
           ),
         ),
       ),
+    );
+  }
+}
+
+/// "—— or ——" ajratgichi (Sign Up sahifasi ham ishlatadi).
+class OrDivider extends StatelessWidget {
+  final String text;
+  const OrDivider(this.text, {super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    final line = Expanded(
+      child: Divider(height: 1, color: context.appColors.greyscale30),
+    );
+    return Row(
+      children: [
+        line,
+        Padding(
+          padding: EdgeInsets.symmetric(horizontal: 12.w),
+          child: Text(
+            text,
+            style: context.textStyles.paragraph1.copyWith(
+              color: context.appColors.greyscale400,
+            ),
+          ),
+        ),
+        line,
+      ],
     );
   }
 }

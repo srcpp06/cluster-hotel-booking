@@ -35,47 +35,47 @@ class AppTextStyles extends ThemeExtension<AppTextStyles> {
     headline2: TextStyle(
       fontFamily: fontName,
       fontWeight: FontWeight.w500,
-      fontSize: 32
+      fontSize: 32,
     ),
     headline3: TextStyle(
       fontFamily: fontName,
       fontWeight: FontWeight.w600,
-      fontSize: 24
+      fontSize: 24,
     ),
     headline4: TextStyle(
       fontFamily: fontName,
       fontWeight: FontWeight.w500,
-      fontSize: 20
+      fontSize: 20,
     ),
     title1: TextStyle(
       fontFamily: fontName,
       fontWeight: FontWeight.w600,
-      fontSize: 16
+      fontSize: 16,
     ),
     title2: TextStyle(
       fontFamily: fontName,
       fontWeight: FontWeight.w600,
-      fontSize: 14
+      fontSize: 14,
     ),
     paragraph1: TextStyle(
       fontFamily: fontName,
       fontWeight: FontWeight.w400,
-      fontSize: 14
+      fontSize: 14,
     ),
     paragraph2: TextStyle(
       fontFamily: fontName,
       fontWeight: FontWeight.w400,
-      fontSize: 12
+      fontSize: 12,
     ),
     helper1: TextStyle(
       fontFamily: fontName,
       fontWeight: FontWeight.w600,
-      fontSize: 10
+      fontSize: 10,
     ),
     helper2: TextStyle(
       fontFamily: fontName,
       fontWeight: FontWeight.w600,
-      fontSize: 8
+      fontSize: 8,
     ),
   );
   @override

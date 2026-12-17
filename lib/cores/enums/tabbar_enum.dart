@@ -1,1 +1,0 @@
-enum SelectedItem{item1, item2}

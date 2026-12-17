@@ -20,12 +20,9 @@ class SocialLoginButton extends StatelessWidget {
         overlayColor: context.appColors.greyscale100,
         minimumSize: Size(101.w, 52.h),
         shape: RoundedRectangleBorder(
-          side: BorderSide(
-            color:context.appColors.greyscale30, 
-            width: 1
-          ),
-          borderRadius: BorderRadiusGeometry.circular(100.r)
-        )
+          side: BorderSide(color: context.appColors.greyscale30, width: 1),
+          borderRadius: BorderRadiusGeometry.circular(100.r),
+        ),
       ),
       child: SvgPicture.asset(imageUrl, width: 24.r, fit: BoxFit.cover),
     );

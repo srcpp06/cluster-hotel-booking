@@ -40,6 +40,9 @@ class AppColors {
   final Color warning90;
   final Color warning100;
 
+  // Accent (price, availability)
+  final Color accent;
+
   const AppColors({
     required this.greyscale0,
     required this.greyscale05,
@@ -74,6 +77,7 @@ class AppColors {
     required this.warning65,
     required this.warning90,
     required this.warning100,
+    required this.accent,
   });
 
   static const light = AppColors(
@@ -110,6 +114,7 @@ class AppColors {
     warning65: Color(0xFFF3C551),
     warning90: Color(0xFFF0B726),
     warning100: Color(0xFFBA890D),
+    accent: Color(0xFFCC725D),
   );
 
   static const dark = AppColors(
@@ -146,6 +151,7 @@ class AppColors {
     warning65: Color(0xFFC4A03A),
     warning90: Color(0xFFE0B84A),
     warning100: Color(0xFFF0D080),
+    accent: Color(0xFFE08870),
   );
 
   static AppColors of(BuildContext context) {
